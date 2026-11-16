@@ -1,0 +1,21 @@
+﻿# Opinion and trust modifiers of the mod (Fallout: Old World Blues)
+
+# Opinion
+owb_opinion_bos_sorties = {
+	value = 30
+	yearly_decay = -1
+}
+
+owb_opinion_bos_campaign = {
+	value = 50
+	yearly_decay = -0.5
+}
+
+# Trust
+owb_trust_bos_campaign = {
+	value = 10
+	yearly_gain = -0.25
+	years = 20
+	min = 2
+	max = 10
+}

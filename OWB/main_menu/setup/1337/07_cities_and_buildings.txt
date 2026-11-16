@@ -1,0 +1,13 @@
+# Intentionally empty - Fallout: Old World Blues mod
+locations = {
+
+#Core_region
+toedokado = { rank = town 		town_setup = californian_town }
+sawawaktodo = { rank = town 		town_setup = californian_town }
+awaswas = { rank = town 		town_setup = californian_town }
+kitanemuk = { rank = town 		town_setup = californian_town }
+yaanga = { rank = town 		town_setup = californian_town }
+kawaiisu = { rank = town 		town_setup = californian_town }
+fish_lake = { rank = town 		town_setup = californian_town }
+
+}

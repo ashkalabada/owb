@@ -1,0 +1,4 @@
+#Core Region
+californian_town = {
+	marketplace = 1
+}

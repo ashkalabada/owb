@@ -1,0 +1,130 @@
+﻿technofascism_faith = {
+	color = map_bantu
+	group = brotherhood_code_group
+}
+
+expeditionism_faith = {
+	color = map_bantu
+	group = brotherhood_code_group
+}
+
+isolationism_faith = {
+	color = map_bantu
+	group = brotherhood_code_group
+}
+
+unity_faith = {
+	color = map_kuikuro
+	group = supremacy_group
+	culture_locked = yes
+	conversion_resistance = 1
+}
+
+mutant_identity_faith = {
+	color = map_kuikuro
+	group = supremacy_group
+	culture_locked = yes
+	conversion_resistance = 1
+}
+
+ghoul_identity_faith = {
+	color = map_kuikuro
+	group = supremacy_group
+	culture_locked = yes
+	conversion_resistance = 1
+}
+
+etatism_faith = {
+	color = map_ISR
+	group = pax_romana_group
+}
+
+militarism_faith = {
+	color = map_ISR
+	group = pax_romana_group
+}
+
+mars_cult_faith = {
+	color = map_ISR
+	group = pax_romana_group
+}
+
+mexican_beliefs_faith = {
+	color = map_dene
+	group = tribalism_group
+}
+
+wasteland_animism_faith = {
+	color = map_dene
+	group = tribalism_group
+}
+
+blood_ties_faith = {
+	color = map_dene
+	group = tribalism_group
+}
+
+technofetishism_faith = {
+	color = map_dene
+	group = tribalism_group
+}
+
+totemism_faith = {
+	color = map_dene
+	group = tribalism_group
+}
+
+mexicanism_faith = {
+	color = map_votian
+	group = old_world_group
+}
+
+republicanism_faith = {
+	color = map_votian
+	group = old_world_group
+}
+
+american_patriotism_faith = {
+	color = map_votian
+	group = old_world_group
+}
+
+corporatocracy_faith = {
+	color = map_noongar
+	group = new_world_group
+}
+
+neutrality_faith = {
+	color = map_noongar
+	group = new_world_group
+}
+
+technocracy_faith = {
+	color = map_noongar
+	group = new_world_group
+}
+
+banditry_faith = {
+	color = map_carib
+	group = raider_group
+}
+
+technoraiding_faith = {
+	color = map_carib
+	group = raider_group
+}
+
+wasteland_rock_faith = {
+	color = map_carib
+	group = raider_group
+}
+
+chinese_mentality_faith = {
+	color = map_votian
+	group = old_world_group
+}
+
+hubology_faith = {
+	color = map_votian
+	group = old_world_group
+}

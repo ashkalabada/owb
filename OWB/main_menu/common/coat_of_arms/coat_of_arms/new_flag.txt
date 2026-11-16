@@ -1,0 +1,11 @@
+﻿new_flag = {
+	pattern = "NCR.dds"
+
+	colored_emblem = {
+		texture = "NCR.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1 1 }
+		}
+	}
+}

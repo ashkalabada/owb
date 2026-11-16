@@ -1,0 +1,11 @@
+﻿wasteland_language_family = {
+	color = rgb { 180 150 90 }
+}
+
+pre_war_american_language_family = {
+	color = rgb { 40 55 90 }
+}
+
+asian_language_family = {
+	color = rgb { 190 45 55 }
+}

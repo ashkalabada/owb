@@ -1,0 +1,104 @@
+﻿# Пустошники: НКР, вольные калифорнийцы
+wasteland_english_language = {
+	color = rgb { 180 150 90 }
+	family = wasteland_language_family
+	male_names = {
+		name_aradesh name_killian name_justin name_joshua name_ezra name_seth
+		name_caleb name_aaron name_marcus name_randall name_daniel name_tycho
+		name_arcade name_ian name_manny name_boone name_craig name_raul
+		name_wendell name_hal name_mick name_ringo name_barton name_dusty
+		name_ascorti name_harold
+	}
+	female_names = {
+		name_tandi name_stella name_diana name_janet name_susan name_karen
+		name_beth name_carla name_rose name_vera name_melody
+	}
+	dynasty_names = {
+		Petersen Morrison Johansson Wright Walker Baker
+		Cooper Stone Hayes Crawford Brooks Ford
+	}
+	lowborn = {
+	}
+}
+
+# Братство Стали
+brotherhood_language = {
+	color = rgb { 95 115 135 }
+	family = wasteland_language_family
+	male_names = {
+		name_roger name_arthur name_owen name_nolan name_rhys name_danse
+		name_clarke name_sterling name_jeremy name_paladin name_scribe name_knight
+		name_leon name_davis name_grant name_harris
+	}
+	female_names = {
+		name_sarah name_lydia name_vera name_christine name_elizabeth name_anne
+		name_claire name_morgan
+	}
+	dynasty_names = {
+		Maxson Lyons Stone Reinhardt Kodiak Traverse
+		Hensley
+	}
+	lowborn = {
+	}
+}
+
+# Легион Цезаря (пока не используется)
+legion_language = {
+	color = rgb { 150 50 40 }
+	family = wasteland_language_family
+	male_names = {
+		name_edward name_vulpes name_lanius name_aurelius name_lucius name_marcus
+		name_brutus name_cato name_antony name_flavius name_gaius name_sextus
+		name_otho name_cursor name_vexillarius
+	}
+	female_names = {
+		name_lucilla name_octavia name_livia name_flavia name_julia name_valeria
+		name_cornelia name_claudia
+	}
+	dynasty_names = {
+		Sallow Graham Goblin Barca Scipio Sulla
+		Marius Crassus
+	}
+	lowborn = {
+	}
+}
+
+# Довоенный (Анклав)
+pre_war_american_language = {
+	color = rgb { 40 55 90 }
+	family = pre_war_american_language_family
+	male_names = {
+		name_henry name_richard name_frank name_george name_charles name_thomas
+		name_james name_robert name_john name_william name_colonel name_general
+		name_admiral name_director
+	}
+	female_names = {
+		name_margaret name_patricia name_dorothy name_helen name_betty name_virginia
+		name_ruth name_alice
+	}
+	dynasty_names = {
+		Richardson Eden Chase Morgan Wallace Grant
+		Sherman Powell
+	}
+	lowborn = {
+	}
+}
+
+# Китайская община Ши (имена временные, будут заменены списком Вадима)
+chinese_language = {
+	color = rgb { 190 45 55 }
+	family = asian_language_family
+	male_names = {
+		name_yijie name_ken name_lao name_lo name_long name_chunti
+		name_sheng name_wenjie name_huan name_qinwei name_zao name_chen
+		name_ming name_jun name_wei
+	}
+	female_names = {
+		name_meida name_jiulin name_fang name_mei name_lin name_xia name_yun
+	}
+	dynasty_names = {
+		Wong Li Fang Chu Peng Wang Chiang Gan Chen Zhao Huan
+	}
+	lowborn = {
+	}
+}

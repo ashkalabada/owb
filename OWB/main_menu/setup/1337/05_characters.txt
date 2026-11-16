@@ -1,0 +1,88 @@
+character_db = {
+
+	# Арадеш, основатель Шейди-Сендс
+	ncr_aradesh = {
+		first_name = { name = name_aradesh }
+		culture = vault15_culture
+		religion = republicanism_faith
+		birth_date = 2113.1.1
+		dynasty = aradesh_dynasty
+		tag = NCR
+		adm = 70
+		dip = 65
+		mil = 35
+	}
+
+	# Киллиан Даркуотер, Джанктаун
+	jnk_killian_darkwater = {
+		first_name = { name = name_killian }
+		culture = ncr_culture
+		religion = corporatocracy_faith
+		birth_date = 2120.1.1
+		dynasty = darkwater_dynasty
+		tag = JNK
+		adm = 65
+		dip = 60
+		mil = 50
+	}
+
+	# Джастин Грин, Хаб
+	hub_justin_greene = {
+		first_name = { name = name_justin }
+		culture = ncr_culture
+		religion = corporatocracy_faith
+		birth_date = 2118.1.1
+		dynasty = greene_dynasty
+		tag = HUB
+		adm = 60
+		dip = 75
+		mil = 30
+	}
+
+	# Вождь Арройо (создаётся вместе со страной, тега нет)
+	arroyo_chief = {
+		first_name = { name = name_joshua }
+		culture = arroyo_culture
+		religion = totemism_faith
+		birth_date = 2120.1.1
+		adm = 50
+		dip = 50
+		mil = 50
+	}
+
+	# Маркус Хасгес, основатель Брокен-Хиллс (год рождения условный)
+	bh_marcus_hasges = {
+		first_name = { name = name_marcus }
+		culture = supermutant_culture
+		religion = mutant_identity_faith
+		birth_date = 2155.1.1
+		dynasty = hasges_dynasty
+		adm = 55
+		dip = 50
+		mil = 65
+	}
+
+	# Аскорти Ванаминго, мэр Реддинга (год рождения условный)
+	rd_ascorti_vanamingo = {
+		first_name = { name = name_ascorti }
+		culture = north_california_culture
+		religion = neutrality_faith
+		birth_date = 2198.1.1
+		dynasty = vanamingo_dynasty
+		adm = 60
+		dip = 55
+		mil = 30
+	}
+
+	# Гарольд Боб, мэр Гекко
+	gk_harold_bob = {
+		first_name = { name = name_harold }
+		culture = ghoul_culture
+		religion = ghoul_identity_faith
+		birth_date = 2072.1.1
+		dynasty = bob_dynasty
+		adm = 50
+		dip = 60
+		mil = 25
+	}
+}

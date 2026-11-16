@@ -1,0 +1,384 @@
+current_age = age_1_traditions
+
+countries = {
+	countries = {
+
+	# НКР (Шейди-Сендс)
+	NCR = {
+		own_control_core = {
+			fish_lake
+		}
+		include = "amerindian_advanced_republic_not_nahuatl_no_coast"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = -20
+			traditionalist_vs_innovative = -50
+			spiritualist_vs_humanist = 0
+			aristocracy_vs_plutocracy = 50
+			serfdom_vs_free_subjects = 60
+			mercantilism_vs_free_trade = -20
+			belligerent_vs_conciliatory = 70
+			quality_vs_quantity = 40
+			offensive_vs_defensive = 70
+			land_vs_naval = -10
+			capital_economy_vs_traditional_economy = 60
+			individualism_vs_communalism = 50
+			outward_vs_inward = 65
+			mysticism_vs_jurisprudence = -20
+			type = republic
+			heir_selection = republic_4_year_terms
+			ruler = ncr_aradesh
+		}
+		capital = fish_lake
+	}
+
+	# Братство Стали (Лост-Хиллс)
+	WBOS = {
+		own_control_core = {
+			tachi
+		}
+		include = "subsaharan_theocracy"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = -60
+			traditionalist_vs_innovative = 70
+			spiritualist_vs_humanist = 60
+			aristocracy_vs_plutocracy = -50
+			serfdom_vs_free_subjects = -10
+			mercantilism_vs_free_trade = -90
+			belligerent_vs_conciliatory = -80
+			quality_vs_quantity = -90
+			offensive_vs_defensive = 90
+			land_vs_naval = -40
+			capital_economy_vs_traditional_economy = 40
+			individualism_vs_communalism = 75
+			outward_vs_inward = 80
+			mysticism_vs_jurisprudence = -70
+			type = theocracy
+			heir_selection = theocratic_elective
+			laws = {
+				heir_religion_law = heir_special_succession
+			}
+			ruler = random
+		}
+		capital = tachi
+	}
+
+	# Джанктаун
+	JNK = {
+		own_control_core = {
+			kawaiisu
+		}
+		include = "amerindian_advanced_republic_not_nahuatl_no_coast"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = 20
+			traditionalist_vs_innovative = 0
+			spiritualist_vs_humanist = -30
+			aristocracy_vs_plutocracy = -40
+			serfdom_vs_free_subjects = -20
+			mercantilism_vs_free_trade = 50
+			belligerent_vs_conciliatory = 20
+			quality_vs_quantity = 10
+			offensive_vs_defensive = 40
+			land_vs_naval = 50
+			capital_economy_vs_traditional_economy = -50
+			individualism_vs_communalism = -30
+			outward_vs_inward = 10
+			mysticism_vs_jurisprudence = 60
+			type = republic
+			heir_selection = oligarchic_elective
+			ruler = jnk_killian_darkwater
+		}
+		capital = kawaiisu
+	}
+
+	# Хаб
+	HUB = {
+		own_control_core = {
+			kitanemuk
+		}
+		include = "amerindian_advanced_republic_not_nahuatl_no_coast"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = 40
+			traditionalist_vs_innovative = -20
+			spiritualist_vs_humanist = -30
+			aristocracy_vs_plutocracy = 20
+			serfdom_vs_free_subjects = -10
+			mercantilism_vs_free_trade = 70
+			belligerent_vs_conciliatory = 40
+			quality_vs_quantity = -20
+			offensive_vs_defensive = -20
+			land_vs_naval = 60
+			capital_economy_vs_traditional_economy = -90
+			individualism_vs_communalism = -60
+			outward_vs_inward = -60
+			mysticism_vs_jurisprudence = 50
+			type = republic
+			heir_selection = bank_selection
+			reforms = {
+				banking_country
+			}
+			ruler = hub_justin_greene
+		}
+		capital = kitanemuk
+	}
+
+	# Могильник
+	MOB = {
+		own_control_core = {
+			yaanga
+		}
+		include = "amerindian_advanced_republic_not_nahuatl_no_coast"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = 60
+			traditionalist_vs_innovative = -30
+			spiritualist_vs_humanist = 30
+			aristocracy_vs_plutocracy = 20
+			serfdom_vs_free_subjects = -30
+			mercantilism_vs_free_trade = -10
+			belligerent_vs_conciliatory = -30
+			quality_vs_quantity = -20
+			offensive_vs_defensive = 20
+			land_vs_naval = 50
+			capital_economy_vs_traditional_economy = -25
+			individualism_vs_communalism = 65
+			outward_vs_inward = 0
+			mysticism_vs_jurisprudence = 30
+			type = republic
+			heir_selection = veche_selection
+			reforms = {
+				veche_republic
+			}
+			ruler = random
+		}
+		capital = yaanga
+	}
+
+	# Дейглоу
+	DGLW = {
+		own_control_core = {
+			kumeyaay
+		}
+		include = "amerindian_advanced_republic_not_nahuatl_no_coast"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = 50
+			traditionalist_vs_innovative = -50
+			spiritualist_vs_humanist = 10
+			aristocracy_vs_plutocracy = 40
+			serfdom_vs_free_subjects = 10
+			mercantilism_vs_free_trade = 40
+			belligerent_vs_conciliatory = 20
+			quality_vs_quantity = -10
+			offensive_vs_defensive = 30
+			land_vs_naval = 35
+			capital_economy_vs_traditional_economy = -40
+			individualism_vs_communalism = 25
+			outward_vs_inward = -20
+			mysticism_vs_jurisprudence = 30
+			type = republic
+			heir_selection = veche_selection
+			reforms = {
+				veche_republic
+			}
+			ruler = random
+		}
+		capital = kumeyaay
+	}
+
+	# Анклав (пока монархия)
+	ENCL = {
+		own_control_core = {
+			pimuu_nga
+		}
+		include = "amerindian_advanced_monarchy_not_nahuatl_no_coast"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = -90
+			traditionalist_vs_innovative = 70
+			spiritualist_vs_humanist = 60
+			aristocracy_vs_plutocracy = -80
+			serfdom_vs_free_subjects = -70
+			mercantilism_vs_free_trade = -90
+			belligerent_vs_conciliatory = -95
+			quality_vs_quantity = -100
+			offensive_vs_defensive = -90
+			land_vs_naval = -90
+			capital_economy_vs_traditional_economy = 0
+			individualism_vs_communalism = -25
+			outward_vs_inward = 70
+			mysticism_vs_jurisprudence = 60
+			type = monarchy
+			heir_selection = cognatic_primogeniture
+			ruler = random
+		}
+		capital = pimuu_nga
+	}
+
+	# Служебная страна: исполнитель событий основания новых государств
+	WST = {
+		own_control_core = {
+			maaselka
+		}
+		include = "eurasian_tribe"
+		include = "expl_novgorod"
+		include = "expl_northern_europe"
+		include = "expl_scandinavia"
+		government = {
+			type = tribe
+			heir_selection = tribal_oldest_male
+			ruler = random
+		}
+		capital = maaselka
+	}
+
+	# Единство Мастера: мутантская орда, старт в Марипозе
+	UNI = {
+		own_control_core = {
+			gashowu
+		}
+		starting_technology_level = 3
+		include = "eurasian_horde_no_muslim_no_protected_faith"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = -30
+			traditionalist_vs_innovative = 50
+			spiritualist_vs_humanist = 80
+			aristocracy_vs_plutocracy = -70
+			serfdom_vs_free_subjects = -80
+			mercantilism_vs_free_trade = -80
+			belligerent_vs_conciliatory = -100
+			quality_vs_quantity = 70
+			offensive_vs_defensive = -90
+			land_vs_naval = 100
+			capital_economy_vs_traditional_economy = 75
+			individualism_vs_communalism = 90
+			outward_vs_inward = 40
+			mysticism_vs_jurisprudence = 40
+			ruler = random
+		}
+		capital = gashowu
+	}
+
+	# Некрополис: город гулей (Бейкерсфилд)
+	NEC = {
+		own_control_core = {
+			hometwoli
+		}
+		include = "amerindian_advanced_republic_not_nahuatl_no_coast"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = 30
+			traditionalist_vs_innovative = 20
+			spiritualist_vs_humanist = 20
+			aristocracy_vs_plutocracy = -30
+			serfdom_vs_free_subjects = -10
+			mercantilism_vs_free_trade = 20
+			belligerent_vs_conciliatory = 30
+			quality_vs_quantity = -10
+			offensive_vs_defensive = 60
+			land_vs_naval = -10
+			capital_economy_vs_traditional_economy = 10
+			individualism_vs_communalism = 30
+			outward_vs_inward = 50
+			mysticism_vs_jurisprudence = -10
+			type = republic
+			heir_selection = oligarchic_elective
+			ruler = random
+		}
+		capital = hometwoli
+	}
+
+	# Город Убежища (Vault City), старт сразу
+	VCY = {
+		own_control_core = {
+			sawawaktodo
+		}
+		include = "amerindian_advanced_republic_not_nahuatl_no_coast"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = -50
+			traditionalist_vs_innovative = 60
+			spiritualist_vs_humanist = -50
+			aristocracy_vs_plutocracy = -90
+			serfdom_vs_free_subjects = -60
+			mercantilism_vs_free_trade = -40
+			belligerent_vs_conciliatory = 0
+			quality_vs_quantity = -90
+			offensive_vs_defensive = 70
+			land_vs_naval = -50
+			capital_economy_vs_traditional_economy = -50
+			individualism_vs_communalism = -25
+			outward_vs_inward = 45
+			mysticism_vs_jurisprudence = 30
+			type = republic
+			heir_selection = oligarchic_elective
+			ruler = random
+		}
+		capital = sawawaktodo
+	}
+
+	# Нью-Рино, старт сразу
+	RNO = {
+		own_control_core = {
+			toedokado
+		}
+		include = "amerindian_advanced_republic_not_nahuatl_no_coast"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = 60
+			traditionalist_vs_innovative = 10
+			spiritualist_vs_humanist = 60
+			aristocracy_vs_plutocracy = -65
+			serfdom_vs_free_subjects = 20
+			mercantilism_vs_free_trade = 75
+			belligerent_vs_conciliatory = -15
+			quality_vs_quantity = 40
+			offensive_vs_defensive = -15
+			land_vs_naval = -35
+			capital_economy_vs_traditional_economy = -40
+			individualism_vs_communalism = -60
+			outward_vs_inward = -80
+			mysticism_vs_jurisprudence = 40
+			type = republic
+			heir_selection = oligarchic_elective
+			ruler = random
+		}
+		capital = toedokado
+	}
+
+	# Ши (Сан-Франциско), старт сразу
+	SHY = {
+		own_control_core = {
+			awaswas
+			chochenyo
+		}
+		include = "amerindian_advanced_monarchy_not_nahuatl_no_coast"
+		include = "expl_northwestern_america"
+		government = {
+			centralization_vs_decentralization = -75
+			traditionalist_vs_innovative = 0
+			spiritualist_vs_humanist = -30
+			aristocracy_vs_plutocracy = -60
+			serfdom_vs_free_subjects = 20
+			mercantilism_vs_free_trade = -30
+			belligerent_vs_conciliatory = 20
+			quality_vs_quantity = -30
+			offensive_vs_defensive = 40
+			land_vs_naval = -50
+			capital_economy_vs_traditional_economy = 15
+			individualism_vs_communalism = 75
+			outward_vs_inward = 75
+			mysticism_vs_jurisprudence = -85
+			type = monarchy
+			heir_selection = cognatic_primogeniture
+			ruler = random
+		}
+		capital = awaswas
+	}
+
+	}
+}

@@ -1,0 +1,47 @@
+dynasty_manager = {
+	sallow_dynasty = {
+		name = { name = sallow_dynasty }
+		dynasty_name_type = descendant
+		home = tu_dotlizh_ndee
+	}
+	peterson_dynasty = {
+		name = { name = peterson_dynasty }
+		dynasty_name_type = descendant
+		home = fish_lake
+	}
+	maxson_dynasty = {
+		name = { name = maxson_dynasty }
+		dynasty_name_type = descendant
+		home = tachi
+	}
+	aradesh_dynasty = {
+		name = { name = aradesh_dynasty }
+		dynasty_name_type = descendant
+		home = fish_lake
+	}
+	greene_dynasty = {
+		name = { name = greene_dynasty }
+		dynasty_name_type = descendant
+		home = kitanemuk
+	}
+	hasges_dynasty = {
+		name = { name = hasges_dynasty }
+		dynasty_name_type = descendant
+		home = waitikka
+	}
+	vanamingo_dynasty = {
+		name = { name = vanamingo_dynasty }
+		dynasty_name_type = descendant
+		home = yahi
+	}
+	bob_dynasty = {
+		name = { name = bob_dynasty }
+		dynasty_name_type = descendant
+		home = winnemucca
+	}
+	darkwater_dynasty = {
+		name = { name = darkwater_dynasty }
+		dynasty_name_type = descendant
+		home = kawaiisu
+	}
+}

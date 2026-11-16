@@ -1,0 +1,35 @@
+﻿settlement_of_the_wastelands = {
+	monthly_spawn_chance = monthly_spawn_chance_ultimate
+	can_start = {
+		current_year >= 2163
+		exists = c:WST
+	}
+	outcome = {
+		name = "settlement_of_the_wastelands_complete"
+		trigger = {
+			current_year >= 2299
+		}
+	}
+	on_start = {
+	}
+	on_monthly = {
+		# Arroyo: founded in 2167
+		if = {
+			limit = { current_year >= 2167 }
+			c:WST = { trigger_event_non_silently = owb_flavor.1 }
+		}
+		# Broken Hills: 2185, Redding: 2230, Gecko: 2235 (each event is fire_only_once and checks the location)
+		if = {
+			limit = { current_year >= 2185 }
+			c:WST = { trigger_event_non_silently = owb_flavor.2 }
+		}
+		if = {
+			limit = { current_year >= 2230 }
+			c:WST = { trigger_event_non_silently = owb_flavor.3 }
+		}
+		if = {
+			limit = { current_year >= 2235 }
+			c:WST = { trigger_event_non_silently = owb_flavor.4 }
+		}
+	}
+}

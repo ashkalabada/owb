@@ -1,0 +1,20 @@
+﻿brotherhood_group = {
+}
+
+core_region_group = {
+}
+
+pre_war_american_group = {
+}
+
+mutant_group = {
+	country_modifier = {
+		blocked_from_creating_subjects = yes
+	}
+}
+
+west_coast_tribes_group = {
+}
+
+asian_group = {
+}

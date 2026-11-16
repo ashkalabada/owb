@@ -1,0 +1,103 @@
+﻿NCR = {
+	color = rgb { 200 160 70 }
+	color2 = rgb { 220 180 90 }
+
+	culture_definition = vault15_culture
+	religion_definition = republicanism_faith
+}
+
+WBOS = {
+	color = rgb { 95 115 135 }
+	color2 = rgb { 115 135 155 }
+
+	culture_definition = western_bos_culture
+	religion_definition = isolationism_faith
+}
+
+JNK = {
+	color = rgb { 150 95 50 }
+	color2 = rgb { 170 115 70 }
+
+	culture_definition = ncr_culture
+	religion_definition = corporatocracy_faith
+}
+
+HUB = {
+	color = rgb { 110 70 140 }
+	color2 = rgb { 130 90 160 }
+
+	culture_definition = ncr_culture
+	religion_definition = corporatocracy_faith
+}
+
+MOB = {
+	color = rgb { 55 55 65 }
+	color2 = rgb { 75 75 85 }
+
+	culture_definition = socal_culture
+	religion_definition = neutrality_faith
+}
+
+DGLW = {
+	color = rgb { 190 205 70 }
+	color2 = rgb { 210 225 90 }
+
+	culture_definition = ghoul_culture
+	religion_definition = ghoul_identity_faith
+}
+
+ENCL = {
+	color = rgb { 20 25 40 }
+	color2 = rgb { 35 40 60 }
+
+	culture_definition = enclave_culture
+	religion_definition = american_patriotism_faith
+}
+
+WST = {
+	color = rgb { 100 100 100 }
+	color2 = rgb { 130 130 130 }
+
+	culture_definition = sapmi
+	religion_definition = sapmi_shamanism
+}
+
+UNI = {
+	color = rgb { 80 140 50 }
+	color2 = rgb { 105 165 70 }
+
+	culture_definition = supermutant_culture
+	religion_definition = unity_faith
+}
+
+NEC = {
+	color = rgb { 140 145 110 }
+	color2 = rgb { 165 170 135 }
+
+	culture_definition = ghoul_culture
+	religion_definition = ghoul_identity_faith
+}
+
+VCY = {
+	color = rgb { 60 120 190 }
+	color2 = rgb { 80 140 210 }
+
+	culture_definition = vault_culture
+	religion_definition = american_patriotism_faith
+}
+
+RNO = {
+	color = rgb { 200 70 120 }
+	color2 = rgb { 220 90 140 }
+
+	culture_definition = nevada_culture
+	religion_definition = neutrality_faith
+}
+
+SHY = {
+	color = rgb { 190 40 50 }
+	color2 = rgb { 210 60 70 }
+
+	culture_definition = chinese_culture
+	religion_definition = chinese_mentality_faith
+}

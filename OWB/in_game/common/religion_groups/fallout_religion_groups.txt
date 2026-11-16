@@ -1,0 +1,28 @@
+﻿brotherhood_code_group = {
+	color = map_bantu
+}
+
+supremacy_group = {
+	color = map_kuikuro
+}
+
+pax_romana_group = {
+	color = map_ISR
+}
+
+tribalism_group = {
+	color = map_dene
+}
+
+old_world_group = {
+	color = map_votian
+}
+
+new_world_group = {
+	color = map_noongar
+}
+
+raider_group = {
+	color = map_carib
+}
+

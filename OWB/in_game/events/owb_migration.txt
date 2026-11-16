@@ -1,0 +1,1650 @@
+﻿namespace = owb_migration
+
+# The Great Migration of the Mutants. Tick = 1 month; the situation advances owb_migration_stage on UNI every tick,
+# and a step event fires on odd stages (1, 3, 5 ...), i.e. once per 2 months (see situation great_mutant_migration).
+# Each step: the horde enters the next location (-10% pops, prosperity penalty, add_migration), and the location left 3 steps back
+# is abandoned (abandon_location) with a fixed remnant of 0.040 peasants created via add_pop. Casualties via every_pop/add_pop_size.
+
+owb_migration.1 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.1.title
+	desc = owb_migration.1.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.1.a
+
+		# Region news: the battle for Lost Hills
+		region:west_coast_region = {
+			every_country_with_capital_in_geography = {
+				limit = { NOT = { tag = WBOS } NOT = { tag = UNI } }
+				trigger_event_non_silently = owb_migration.180
+			}
+		}
+		region:aridoamerica_region = {
+			every_country_with_capital_in_geography = {
+				limit = { NOT = { tag = WBOS } NOT = { tag = UNI } }
+				trigger_event_non_silently = owb_migration.180
+			}
+		}
+
+		if = {
+			limit = { exists = c:WBOS }
+			c:WBOS = { trigger_event_non_silently = owb_migration.101 }
+		}
+		# Casualties at Lost Hills: ~100 of 4020 mutants die before the march (-2.49%)
+		location:gashowu = {
+			every_pop = {
+				limit = { culture = culture:supermutant_culture }
+				add_pop_size = { value = pop_size multiply = -0.0249 }
+			}
+		}
+		# The horde ruins the location it enters: -10 percent of the local pops, prosperity penalty (placeholder balance)
+		location:pitkachi = {
+			change_prosperity = prosperity_severe_penalty
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.1 }
+			}
+		}
+		location:pitkachi = { change_location_owner = root }
+		add_migration = {
+			from_location = location:gashowu
+			to_location = location:pitkachi
+			culture = culture:supermutant_culture
+			months = 2
+			amount = 3.881
+		}
+	}
+}
+
+owb_migration.2 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.2.title
+	desc = owb_migration.2.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.2.a
+
+		# Hub chain: news from the caravan routes
+		if = {
+			limit = { exists = c:HUB }
+			c:HUB = { trigger_event_non_silently = owb_migration.121 }
+		}
+
+		# Brotherhood chain
+		if = {
+			limit = { exists = c:WBOS }
+			c:WBOS = {
+				if = {
+					limit = { has_variable = owb_bos_path var:owb_bos_path = 2 }
+					trigger_event_non_silently = owb_migration.111
+				}
+			}
+		}
+
+		# The horde ruins the location it enters: -10 percent of the local pops, prosperity penalty (placeholder balance)
+		location:koyeti = {
+			change_prosperity = prosperity_severe_penalty
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.1 }
+			}
+		}
+		location:koyeti = { change_location_owner = root }
+		add_migration = {
+			from_location = location:pitkachi
+			to_location = location:koyeti
+			culture = culture:supermutant_culture
+			months = 2
+			amount = 3.842
+		}
+	}
+}
+
+owb_migration.3 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.3.title
+	desc = owb_migration.3.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.3.a
+
+		# Region news: the fall of Necropolis (the refugee-receiving countries get event 160)
+		region:west_coast_region = {
+			every_country_with_capital_in_geography = {
+				limit = { NOT = { tag = NCR } NOT = { tag = JNK } NOT = { tag = HUB } NOT = { tag = MOB } NOT = { tag = DGLW } NOT = { tag = NEC } NOT = { tag = UNI } }
+				trigger_event_non_silently = owb_migration.181
+			}
+		}
+		region:aridoamerica_region = {
+			every_country_with_capital_in_geography = {
+				limit = { NOT = { tag = NCR } NOT = { tag = JNK } NOT = { tag = HUB } NOT = { tag = MOB } NOT = { tag = DGLW } NOT = { tag = NEC } NOT = { tag = UNI } }
+				trigger_event_non_silently = owb_migration.181
+			}
+		}
+
+		# Refugees from Necropolis: informational event for the receiving countries
+		if = {
+			limit = { exists = c:DGLW }
+			c:DGLW = { trigger_event_non_silently = owb_migration.160 }
+		}
+		if = {
+			limit = { exists = c:HUB }
+			c:HUB = { trigger_event_non_silently = owb_migration.160 }
+		}
+		if = {
+			limit = { exists = c:JNK }
+			c:JNK = { trigger_event_non_silently = owb_migration.160 }
+		}
+		if = {
+			limit = { exists = c:MOB }
+			c:MOB = { trigger_event_non_silently = owb_migration.160 }
+		}
+		if = {
+			limit = { exists = c:NCR }
+			c:NCR = { trigger_event_non_silently = owb_migration.160 }
+		}
+
+		# Boneyard chain: news of the migration
+		if = {
+			limit = { exists = c:MOB }
+			c:MOB = { trigger_event_non_silently = owb_migration.120 }
+		}
+
+		# Brotherhood chain
+		if = {
+			limit = { exists = c:WBOS }
+			c:WBOS = {
+				if = {
+					limit = { has_variable = owb_bos_campaign }
+					trigger_event_non_silently = owb_migration.112
+				}
+			}
+		}
+
+		if = {
+			limit = { exists = c:NEC }
+			c:NEC = { trigger_event_non_silently = owb_migration.105 }
+		}
+		# Necropolis falls: 20%% of the ghouls die, humans lose 10%%, prosperity penalty (placeholder balance)
+		location:hometwoli = {
+			change_prosperity = prosperity_severe_penalty
+			every_pop = {
+				limit = { culture = culture:ghoul_culture }
+				add_pop_size = { value = pop_size multiply = -0.2 }
+			}
+			every_pop = {
+				limit = { NOT = { culture = culture:ghoul_culture } }
+				add_pop_size = { value = pop_size multiply = -0.1 }
+			}
+		}
+		location:hometwoli = { change_location_owner_forcefully = root }
+		add_migration = {
+			from_location = location:koyeti
+			to_location = location:hometwoli
+			culture = culture:supermutant_culture
+			months = 2
+			amount = 3.804
+		}
+		# The surviving ghouls leave over 6 months (percent of the original 800; the remaining ~6% stay in the ruins)
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:kitanemuk
+			culture = culture:ghoul_culture
+			months = 6
+			amount = 0.040
+		}
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:kawaiisu
+			culture = culture:ghoul_culture
+			months = 6
+			amount = 0.040
+		}
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:kumeyaay
+			culture = culture:ghoul_culture
+			months = 6
+			amount = 0.240
+		}
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:waitikka
+			culture = culture:ghoul_culture
+			months = 6
+			amount = 0.080
+		}
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:winnemucca
+			culture = culture:ghoul_culture
+			months = 6
+			amount = 0.080
+		}
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:fish_lake
+			culture = culture:ghoul_culture
+			months = 6
+			amount = 0.040
+		}
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:awaswas
+			culture = culture:ghoul_culture
+			months = 6
+			amount = 0.008
+		}
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:yahi
+			culture = culture:ghoul_culture
+			months = 6
+			amount = 0.008
+		}
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:mechoopda
+			culture = culture:ghoul_culture
+			months = 6
+			amount = 0.008
+		}
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:kwapa
+			culture = culture:ghoul_culture
+			months = 6
+			amount = 0.008
+		}
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:yaanga
+			culture = culture:ghoul_culture
+			months = 6
+			amount = 0.040
+		}
+	}
+}
+
+owb_migration.4 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.4.title
+	desc = owb_migration.4.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.4.a
+
+		# Brotherhood chain
+		if = {
+			limit = { exists = c:WBOS }
+			c:WBOS = {
+				if = {
+					limit = { has_variable = owb_bos_campaign var:owb_bos_campaign = 2 }
+					trigger_event_non_silently = owb_migration.113
+				}
+			}
+		}
+
+		# Casualties at Necropolis: ~15 of ~3804 mutants arrived in hometwoli die (-0.39%)
+		location:hometwoli = {
+			every_pop = {
+				limit = { culture = culture:supermutant_culture }
+				add_pop_size = { value = pop_size multiply = -0.0039 }
+			}
+		}
+		# The horde abandons the location it left behind (it becomes ownerless, the remnant pops stay)
+		abandon_location = location:pitkachi
+		# A fixed remnant of mutants stays behind (tiny leftover pops of a migration vanish, so create one directly)
+		location:pitkachi = {
+			add_pop = { type = pop_type:peasants size = 0.040 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		# The horde ruins the location it enters: -10 percent of the local pops, prosperity penalty (placeholder balance)
+		location:tulumni = {
+			change_prosperity = prosperity_severe_penalty
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.1 }
+			}
+		}
+		location:tulumni = { change_location_owner = root }
+		add_migration = {
+			from_location = location:hometwoli
+			to_location = location:tulumni
+			culture = culture:supermutant_culture
+			months = 2
+			amount = 3.751
+		}
+	}
+}
+
+owb_migration.5 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.5.title
+	desc = owb_migration.5.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.5.a
+
+		# The horde abandons the location it left behind (it becomes ownerless, the remnant pops stay)
+		abandon_location = location:koyeti
+		# A fixed remnant of mutants stays behind (tiny leftover pops of a migration vanish, so create one directly)
+		location:koyeti = {
+			add_pop = { type = pop_type:peasants size = 0.040 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		# The horde ruins the location it enters: -10 percent of the local pops, prosperity penalty (placeholder balance)
+		location:ineseno = {
+			change_prosperity = prosperity_severe_penalty
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.1 }
+			}
+		}
+		location:ineseno = { change_location_owner = root }
+		add_migration = {
+			from_location = location:tulumni
+			to_location = location:ineseno
+			culture = culture:supermutant_culture
+			months = 2
+			amount = 3.713
+		}
+	}
+}
+
+owb_migration.6 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.6.title
+	desc = owb_migration.6.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.6.a
+
+		if = {
+			limit = { exists = c:MOB }
+			c:MOB = { trigger_event_non_silently = owb_migration.102 }
+		}
+		# The horde ruins the location it enters: -10 percent of the local pops, prosperity penalty (placeholder balance)
+		location:ventureno = {
+			change_prosperity = prosperity_severe_penalty
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.1 }
+			}
+		}
+		location:ventureno = { change_location_owner = root }
+		add_migration = {
+			from_location = location:ineseno
+			to_location = location:ventureno
+			culture = culture:supermutant_culture
+			months = 2
+			amount = 3.676
+		}
+	}
+}
+
+owb_migration.7 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.7.title
+	desc = owb_migration.7.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.7.a
+
+		if = {
+			limit = { exists = c:HUB }
+			c:HUB = { trigger_event_non_silently = owb_migration.103 }
+		}
+		if = {
+			limit = { exists = c:JNK }
+			c:JNK = { trigger_event_non_silently = owb_migration.104 }
+		}
+		# The horde abandons the location it left behind (it becomes ownerless, the remnant pops stay)
+		abandon_location = location:tulumni
+		# A fixed remnant of mutants stays behind (tiny leftover pops of a migration vanish, so create one directly)
+		location:tulumni = {
+			add_pop = { type = pop_type:peasants size = 0.040 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		# The horde ruins the location it enters: -10 percent of the local pops, prosperity penalty (placeholder balance)
+		location:vanyume = {
+			change_prosperity = prosperity_severe_penalty
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.1 }
+			}
+		}
+		location:vanyume = { change_location_owner = root }
+		add_migration = {
+			from_location = location:ventureno
+			to_location = location:vanyume
+			culture = culture:supermutant_culture
+			months = 2
+			amount = 3.639
+		}
+	}
+}
+
+owb_migration.8 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.8.title
+	desc = owb_migration.8.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.8.a
+
+		# Region news: the Boneyard (fell / held)
+		if = {
+			limit = {
+				exists = c:MOB
+				c:MOB = { has_variable = owb_mob_fell }
+			}
+			region:west_coast_region = {
+				every_country_with_capital_in_geography = {
+					limit = { NOT = { tag = MOB } NOT = { tag = UNI } }
+					trigger_event_non_silently = owb_migration.183
+				}
+			}
+			region:aridoamerica_region = {
+				every_country_with_capital_in_geography = {
+					limit = { NOT = { tag = MOB } NOT = { tag = UNI } }
+					trigger_event_non_silently = owb_migration.183
+				}
+			}
+		}
+		else = {
+			region:west_coast_region = {
+				every_country_with_capital_in_geography = {
+					limit = { NOT = { tag = MOB } NOT = { tag = UNI } }
+					trigger_event_non_silently = owb_migration.182
+				}
+			}
+			region:aridoamerica_region = {
+				every_country_with_capital_in_geography = {
+					limit = { NOT = { tag = MOB } NOT = { tag = UNI } }
+					trigger_event_non_silently = owb_migration.182
+				}
+			}
+		}
+
+		# Boneyard chain: joint research with the Brotherhood
+		if = {
+			limit = { exists = c:MOB }
+			c:MOB = {
+				if = {
+					limit = { has_variable = owb_mob_order_defense }
+					trigger_event_non_silently = owb_migration.134
+				}
+			}
+		}
+
+		# The horde abandons the location it left behind (it becomes ownerless, the remnant pops stay)
+		abandon_location = location:ineseno
+		# A fixed remnant of mutants stays behind (tiny leftover pops of a migration vanish, so create one directly)
+		location:ineseno = {
+			add_pop = { type = pop_type:peasants size = 0.040 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		# The horde ruins the location it enters: -10 percent of the local pops, prosperity penalty (placeholder balance)
+		location:taaqtam = {
+			change_prosperity = prosperity_severe_penalty
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.1 }
+			}
+		}
+		location:taaqtam = { change_location_owner = root }
+		add_migration = {
+			from_location = location:vanyume
+			to_location = location:taaqtam
+			culture = culture:supermutant_culture
+			months = 2
+			amount = 3.603
+		}
+	}
+}
+
+owb_migration.9 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.9.title
+	desc = owb_migration.9.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.9.a
+
+		# Region news: the Hub (fell / held)
+		if = {
+			limit = {
+				exists = c:HUB
+				c:HUB = { has_variable = owb_hub_fell }
+			}
+			region:west_coast_region = {
+				every_country_with_capital_in_geography = {
+					limit = { NOT = { tag = HUB } NOT = { tag = UNI } }
+					trigger_event_non_silently = owb_migration.185
+				}
+			}
+			region:aridoamerica_region = {
+				every_country_with_capital_in_geography = {
+					limit = { NOT = { tag = HUB } NOT = { tag = UNI } }
+					trigger_event_non_silently = owb_migration.185
+				}
+			}
+		}
+		else = {
+			region:west_coast_region = {
+				every_country_with_capital_in_geography = {
+					limit = { NOT = { tag = HUB } NOT = { tag = UNI } }
+					trigger_event_non_silently = owb_migration.184
+				}
+			}
+			region:aridoamerica_region = {
+				every_country_with_capital_in_geography = {
+					limit = { NOT = { tag = HUB } NOT = { tag = UNI } }
+					trigger_event_non_silently = owb_migration.184
+				}
+			}
+		}
+
+		# Hub chain
+		if = {
+			limit = { exists = c:HUB }
+			c:HUB = {
+				if = {
+					limit = { has_variable = owb_hub_order_defense }
+					trigger_event_non_silently = owb_migration.144
+				}
+			}
+		}
+
+		# The horde abandons the location it left behind (it becomes ownerless, the remnant pops stay)
+		abandon_location = location:ventureno
+		# A fixed remnant of mutants stays behind (tiny leftover pops of a migration vanish, so create one directly)
+		location:ventureno = {
+			add_pop = { type = pop_type:peasants size = 0.040 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		# The horde ruins the location it enters: -10 percent of the local pops, prosperity penalty (placeholder balance)
+		location:iviatim = {
+			change_prosperity = prosperity_severe_penalty
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.1 }
+			}
+		}
+		location:iviatim = { change_location_owner = root }
+		add_migration = {
+			from_location = location:taaqtam
+			to_location = location:iviatim
+			culture = culture:supermutant_culture
+			months = 2
+			amount = 3.567
+		}
+	}
+}
+
+owb_migration.10 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.10.title
+	desc = owb_migration.10.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.10.a
+
+		# Region news: Junktown
+		region:west_coast_region = {
+			every_country_with_capital_in_geography = {
+				limit = { NOT = { tag = JNK } NOT = { tag = UNI } }
+				trigger_event_non_silently = owb_migration.186
+			}
+		}
+		region:aridoamerica_region = {
+			every_country_with_capital_in_geography = {
+				limit = { NOT = { tag = JNK } NOT = { tag = UNI } }
+				trigger_event_non_silently = owb_migration.186
+			}
+		}
+
+		# Hub chain
+		if = {
+			limit = { exists = c:HUB }
+			c:HUB = {
+				if = {
+					limit = { has_variable = owb_hub_order_defense }
+					trigger_event_non_silently = owb_migration.145
+				}
+			}
+		}
+
+		# The horde abandons the location it left behind (it becomes ownerless, the remnant pops stay)
+		abandon_location = location:vanyume
+		# A fixed remnant of mutants stays behind (tiny leftover pops of a migration vanish, so create one directly)
+		location:vanyume = {
+			add_pop = { type = pop_type:peasants size = 0.040 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		# The horde ruins the location it enters: -10 percent of the local pops, prosperity penalty (placeholder balance)
+		location:halchidoma = {
+			change_prosperity = prosperity_severe_penalty
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.1 }
+			}
+		}
+		location:halchidoma = { change_location_owner = root }
+		add_migration = {
+			from_location = location:iviatim
+			to_location = location:halchidoma
+			culture = culture:supermutant_culture
+			months = 2
+			amount = 3.531
+		}
+	}
+}
+
+owb_migration.11 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.11.title
+	desc = owb_migration.11.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.11.a
+		# More time for the stragglers: the horde abandons the location it left behind
+		abandon_location = location:taaqtam
+		# A fixed remnant of mutants stays behind (tiny leftover pops of a migration vanish, so create one directly)
+		location:taaqtam = {
+			add_pop = { type = pop_type:peasants size = 0.040 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+	}
+}
+
+owb_migration.12 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.12.title
+	desc = owb_migration.12.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.12.a
+		# More time for the stragglers: the horde abandons the location it left behind
+		abandon_location = location:iviatim
+		# A fixed remnant of mutants stays behind (tiny leftover pops of a migration vanish, so create one directly)
+		location:iviatim = {
+			add_pop = { type = pop_type:peasants size = 0.040 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+	}
+}
+
+owb_migration.13 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.13.title
+	desc = owb_migration.13.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.13.a
+
+		# Epilogue for the whole region
+		region:west_coast_region = {
+			every_country_with_capital_in_geography = {
+				limit = { NOT = { tag = UNI } }
+				trigger_event_non_silently = owb_migration.170
+			}
+		}
+		region:aridoamerica_region = {
+			every_country_with_capital_in_geography = {
+				limit = { NOT = { tag = UNI } }
+				trigger_event_non_silently = owb_migration.170
+			}
+		}
+		# The Unity dissolves beyond the Colorado: the horde abandons its remaining locations (pops stay), so the country ceases to exist
+		abandon_location = location:halchidoma
+		abandon_location = location:hometwoli
+		abandon_location = location:gashowu
+	}
+}
+
+owb_migration.101 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.101.title
+	desc = owb_migration.101.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	# Brotherhood path: owb_bos_path = 1 (hold the bunker) / 2 (campaign against the Unity)
+	option = {
+		name = owb_migration.101.a
+		ai_chance = { factor = 40 }
+
+		set_variable = { name = owb_bos_path value = 1 }
+		# Minimal losses: 5 of ~300 people
+		location:tachi = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.0167 }
+			}
+		}
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_large_move_to_right }
+		change_societal_value = { type = outward_vs_inward value = societal_value_large_move_to_right }
+		add_prestige = prestige_severe_penalty
+		add_stability = stability_extreme_bonus
+		add_political_influence = political_influence_severe_bonus
+	}
+
+	option = {
+		name = owb_migration.101.b
+		historical_option = yes
+		ai_chance = { factor = 60 }
+
+		set_variable = { name = owb_bos_path value = 2 }
+		# Base value shifts of the campaign (the final shifts for the sorties branch)
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_left }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+		add_stability = stability_severe_penalty
+		# Flag for the future: lets the Brotherhood research the chapters improvement (building) in other countries
+		set_variable = { name = owb_bos_chapters_unlocked value = 1 }
+		# Gold cost (placeholder balance; negative scale)
+		change_gold_effect = { scale = -10 }
+	}
+}
+
+owb_migration.102 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.102.title
+	desc = owb_migration.102.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.102.a
+		ai_chance = { factor = 50 }
+		add_republican_tradition = -10
+		add_political_influence = political_influence_radical_penalty
+		random_list = {
+			30 = { trigger_event_non_silently = owb_migration.132 }
+			70 = { trigger_event_non_silently = owb_migration.133 }
+		}
+	}
+
+	option = {
+		name = owb_migration.102.b
+		ai_chance = { factor = 50 }
+		add_stability = stability_severe_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		random_list = {
+			35 = { trigger_event_non_silently = owb_migration.130 }
+			65 = { trigger_event_non_silently = owb_migration.131 }
+		}
+	}
+}
+
+owb_migration.103 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.103.title
+	desc = owb_migration.103.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.103.a
+		ai_chance = { factor = 50 }
+		add_political_influence = political_influence_ultimate_penalty
+		add_republican_tradition = -5
+		random_list = {
+			30 = { trigger_event_non_silently = owb_migration.142 }
+			70 = { trigger_event_non_silently = owb_migration.143 }
+		}
+	}
+
+	option = {
+		name = owb_migration.103.b
+		ai_chance = { factor = 50 }
+		add_stability = stability_severe_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		random_list = {
+			35 = { trigger_event_non_silently = owb_migration.140 }
+			65 = { trigger_event_non_silently = owb_migration.141 }
+		}
+	}
+}
+
+owb_migration.104 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.104.title
+	desc = owb_migration.104.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	# a: needs a real defense in both the Hub and the Boneyard (flags owb_hub_defended, owb_mob_defended)
+	option = {
+		name = owb_migration.104.a
+		trigger = {
+			exists = c:HUB
+			exists = c:MOB
+			c:HUB = { has_variable = owb_hub_defended }
+			c:MOB = { has_variable = owb_mob_defended }
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	# b: needs the Brotherhood campaign flag
+	option = {
+		name = owb_migration.104.b
+		trigger = {
+			exists = c:WBOS
+			c:WBOS = { has_variable = owb_bos_campaign }
+		}
+		ai_chance = { factor = 30 }
+
+		location:kawaiisu = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.01 }
+			}
+			add_pop = { type = pop_type:slaves size = 0.040 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		add_prestige = prestige_mild_bonus
+		# TODO: market bonuses
+		trigger_event_non_silently = owb_migration.151
+	}
+
+	option = {
+		name = owb_migration.104.c
+		ai_chance = { factor = 20 }
+
+		# City police: combat losses of 60 people (-4%), weak prosperity penalty, building damage
+		location:kawaiisu = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.04 }
+			}
+			change_prosperity = prosperity_weak_penalty
+		}
+		location:kawaiisu = {
+			ordered_buildings_in_location = {
+				order_by = building_level
+				max = { value = 1 add = { value = num_buildings divide = 10 } }
+				location = { destroy_building = prev }
+			}
+		}
+		trigger_event_non_silently = owb_migration.152
+	}
+}
+
+owb_migration.105 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.105.title
+	desc = owb_migration.105.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.105.a
+	}
+}
+
+# Brotherhood chain (WBOS). Fired from the step events: 111 from .2, 112 from .3, 113 from .4
+
+owb_migration.111 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.111.title
+	desc = owb_migration.111.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	# owb_bos_campaign = 1 (sorties) / 2 (great campaign): shapes the later plot and the help option in other cities
+	option = {
+		name = owb_migration.111.a
+		historical_option = yes
+		ai_chance = { factor = 75 }
+
+		set_variable = { name = owb_bos_campaign value = 1 }
+		# Heavy losses: ~30 of ~300 people
+		location:tachi = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.1 }
+			}
+			# Captured mutants become slaves (15 people)
+			add_pop = { type = pop_type:slaves size = 0.015 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		add_prestige = prestige_mild_bonus
+		# Opinion of the Californian cities towards the Brotherhood (+30)
+		if = { limit = { exists = c:NEC } c:NEC = { add_opinion = { modifier = owb_opinion_bos_sorties target = ROOT } } }
+		if = { limit = { exists = c:MOB } c:MOB = { add_opinion = { modifier = owb_opinion_bos_sorties target = ROOT } } }
+		if = { limit = { exists = c:HUB } c:HUB = { add_opinion = { modifier = owb_opinion_bos_sorties target = ROOT } } }
+		if = { limit = { exists = c:JNK } c:JNK = { add_opinion = { modifier = owb_opinion_bos_sorties target = ROOT } } }
+		if = { limit = { exists = c:DGLW } c:DGLW = { add_opinion = { modifier = owb_opinion_bos_sorties target = ROOT } } }
+		location:tachi = {
+			every_unit_in_location = {
+				damage_unit_percent = { 0.3 0.5 }
+				damage_unit_morale_percent = { 0.3 0.5 }
+			}
+		}
+	}
+
+	option = {
+		name = owb_migration.111.b
+		ai_chance = { factor = 25 }
+
+		set_variable = { name = owb_bos_campaign value = 2 }
+		# Very heavy losses: ~65 of ~300 people
+		location:tachi = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.2167 }
+			}
+			# Captured mutants become slaves (40 people)
+			add_pop = { type = pop_type:slaves size = 0.040 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		# Same value shifts as the campaign, +5 more each
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_minor_move_to_left }
+		change_societal_value = { type = outward_vs_inward value = societal_value_minor_move_to_left }
+		add_prestige = prestige_extreme_bonus
+		add_prestige = prestige_weak_bonus
+		add_stability = stability_severe_penalty
+		# Favors: the Brotherhood holds +10 favors with each city (add_favors, country scope; direction to verify in game)
+		if = { limit = { exists = c:NEC } add_favors = { target = c:NEC value = 10 } }
+		if = { limit = { exists = c:MOB } add_favors = { target = c:MOB value = 10 } }
+		if = { limit = { exists = c:HUB } add_favors = { target = c:HUB value = 10 } }
+		if = { limit = { exists = c:JNK } add_favors = { target = c:JNK value = 10 } }
+		if = { limit = { exists = c:DGLW } add_favors = { target = c:DGLW value = 10 } }
+		# Trust: add_trust is unknown in 1.4; the modifier-based effect is add_trust_equilibrium (own modifier, in_game/common/biases/03_owb_opinion_trust.txt)
+		if = { limit = { exists = c:NEC } c:NEC = { add_trust_equilibrium = { modifier = owb_trust_bos_campaign target = ROOT } } }
+		if = { limit = { exists = c:MOB } c:MOB = { add_trust_equilibrium = { modifier = owb_trust_bos_campaign target = ROOT } } }
+		if = { limit = { exists = c:HUB } c:HUB = { add_trust_equilibrium = { modifier = owb_trust_bos_campaign target = ROOT } } }
+		if = { limit = { exists = c:JNK } c:JNK = { add_trust_equilibrium = { modifier = owb_trust_bos_campaign target = ROOT } } }
+		if = { limit = { exists = c:DGLW } c:DGLW = { add_trust_equilibrium = { modifier = owb_trust_bos_campaign target = ROOT } } }
+		# Opinion of the Californian cities towards the Brotherhood (+50)
+		if = { limit = { exists = c:NEC } c:NEC = { add_opinion = { modifier = owb_opinion_bos_campaign target = ROOT } } }
+		if = { limit = { exists = c:MOB } c:MOB = { add_opinion = { modifier = owb_opinion_bos_campaign target = ROOT } } }
+		if = { limit = { exists = c:HUB } c:HUB = { add_opinion = { modifier = owb_opinion_bos_campaign target = ROOT } } }
+		if = { limit = { exists = c:JNK } c:JNK = { add_opinion = { modifier = owb_opinion_bos_campaign target = ROOT } } }
+		if = { limit = { exists = c:DGLW } c:DGLW = { add_opinion = { modifier = owb_opinion_bos_campaign target = ROOT } } }
+		location:tachi = {
+			every_unit_in_location = {
+				damage_unit_percent = { 0.6 0.9 }
+				damage_unit_morale_percent = { 0.6 0.9 }
+			}
+		}
+		# the "Brotherhood help" option in other Californian cities' events (not Necropolis) reads owb_bos_campaign = 2
+	}
+}
+
+owb_migration.112 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.112.title
+	desc = owb_migration.112.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.112.a
+		add_research_progress = research_progress_mild_bonus
+	}
+}
+
+owb_migration.113 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.113.title
+	desc = owb_migration.113.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.113.a
+		ai_chance = { factor = 50 }
+
+		# 30 soldiers from the Wasteland (placeholder culture/religion)
+		location:tachi = {
+			add_pop = { type = pop_type:soldiers size = 0.030 culture = culture:socal_culture religion = religion:neutrality_faith literacy = 0.1 }
+		}
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_move_to_right }
+		add_stability = stability_severe_penalty
+		add_stability = stability_weak_penalty
+		# Gold cost (placeholder balance; negative scale)
+		change_gold_effect = { scale = -10 }
+	}
+
+	option = {
+		name = owb_migration.113.b
+		ai_chance = { factor = 50 }
+
+		change_societal_value = { type = spiritualist_vs_humanist value = societal_value_move_to_left }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+		add_stability = stability_weak_bonus
+		add_stability = stability_weak_bonus
+	}
+}
+
+# Boneyard chain (MOB). 120 from .3, 102 from .6 (existing), 134 from .8
+
+owb_migration.120 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.120.title
+	desc = owb_migration.120.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.120.a
+		add_stability = stability_weak_penalty
+		add_stability = stability_weak_penalty
+	}
+}
+
+owb_migration.130 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.130.title
+	desc = owb_migration.130.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.130.a
+		set_variable = { name = owb_mob_wants_ncr value = 1 }
+		set_variable = { name = owb_mob_fell value = 1 }
+		location:yaanga = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.25 }
+			}
+		}
+		change_gold_effect = { scale = -10 }
+		add_prestige = prestige_severe_penalty
+		location:yaanga = { change_prosperity = prosperity_severe_penalty }
+		add_stability = stability_severe_penalty
+		add_stability = stability_weak_penalty
+		location:yaanga = {
+			ordered_buildings_in_location = {
+				order_by = building_level
+				max = { value = 1 add = { value = num_buildings divide = 10 } }
+				location = { destroy_building = prev }
+			}
+		}
+		# TODO: stronger wish to join the NCR (flag owb_mob_wants_ncr)
+	}
+}
+
+owb_migration.131 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.131.title
+	desc = owb_migration.131.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.131.a
+		location:yaanga = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.04 }
+			}
+		}
+		add_stability = stability_severe_bonus
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+owb_migration.132 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.132.title
+	desc = owb_migration.132.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.132.a
+		ai_chance = { factor = 50 }
+		add_stability = stability_severe_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		random_list = {
+			35 = { trigger_event_non_silently = owb_migration.130 }
+			65 = { trigger_event_non_silently = owb_migration.131 }
+		}
+	}
+
+	option = {
+		name = owb_migration.132.b
+		set_variable = { name = owb_mob_defended value = 1 }
+		trigger = {
+			exists = c:WBOS
+			c:WBOS = {
+				has_variable = owb_bos_campaign
+				var:owb_bos_campaign = 2
+			}
+		}
+		ai_chance = { factor = 50 }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_minor_move_to_right }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_large_move_to_left }
+		change_societal_value = { type = mysticism_vs_jurisprudence value = societal_value_move_to_left }
+		location:yaanga = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.02 }
+			}
+		}
+		add_stability = stability_severe_bonus
+		location:yaanga = {
+			add_pop = { type = pop_type:slaves size = 0.050 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		set_variable = { name = owb_mob_order_defense value = 1 }
+	}
+}
+
+owb_migration.133 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.133.title
+	desc = owb_migration.133.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.133.a
+		set_variable = { name = owb_mob_defended value = 1 }
+		ai_chance = { factor = 34 }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_right }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_move_to_left }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_left }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+		change_societal_value = { type = outward_vs_inward value = societal_value_minor_move_to_left }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_left }
+		change_gold_effect = { scale = -50 }
+		location:yaanga = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.005 }
+			}
+		}
+		add_prestige = prestige_mild_penalty
+		add_stability = stability_weak_penalty
+		add_stability = stability_weak_penalty
+	}
+
+	option = {
+		name = owb_migration.133.b
+		set_variable = { name = owb_mob_defended value = 1 }
+		ai_chance = { factor = 33 }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_minor_move_to_left }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_right }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_move_to_right }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_minor_move_to_right }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_right }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_right }
+		location:yaanga = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.08 }
+			}
+		}
+		location:yaanga = { change_prosperity = prosperity_weak_penalty }
+		change_gold_effect = { scale = -5 }
+		set_variable = { name = owb_mob_reluctant_ncr value = 1 }
+		# TODO: reluctance to become an NCR state later (flag owb_mob_reluctant_ncr)
+	}
+
+	option = {
+		name = owb_migration.133.c
+		set_variable = { name = owb_mob_defended value = 1 }
+		trigger = {
+			exists = c:WBOS
+			c:WBOS = {
+				has_variable = owb_bos_campaign
+				var:owb_bos_campaign = 2
+			}
+		}
+		ai_chance = { factor = 33 }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_minor_move_to_right }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_large_move_to_left }
+		change_societal_value = { type = mysticism_vs_jurisprudence value = societal_value_move_to_left }
+		location:yaanga = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.02 }
+			}
+		}
+		add_stability = stability_severe_bonus
+		location:yaanga = {
+			add_pop = { type = pop_type:slaves size = 0.050 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		set_variable = { name = owb_mob_order_defense value = 1 }
+	}
+}
+
+owb_migration.134 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.134.title
+	desc = owb_migration.134.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.134.a
+		add_research_progress = research_progress_mild_bonus
+		# TODO: the Armorers' agreement with the Brotherhood (event 135, with Boneyard content)
+	}
+}
+
+# Hub chain (HUB). 121 from .2, 103 from .7 (existing), 144 from .9, 145 from .10
+
+owb_migration.121 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.121.title
+	desc = owb_migration.121.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.121.a
+		add_stability = stability_weak_penalty
+		add_stability = stability_weak_penalty
+	}
+}
+
+owb_migration.140 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.140.title
+	desc = owb_migration.140.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.140.a
+		set_variable = { name = owb_hub_wants_ncr value = 1 }
+		set_variable = { name = owb_hub_fell value = 1 }
+		location:kitanemuk = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.20 }
+			}
+		}
+		change_gold_effect = { scale = -15 }
+		add_prestige = prestige_severe_penalty
+		location:kitanemuk = { change_prosperity = prosperity_severe_penalty }
+		add_stability = stability_severe_penalty
+		add_stability = stability_weak_penalty
+		location:kitanemuk = {
+			ordered_buildings_in_location = {
+				order_by = building_level
+				max = { value = 1 add = { value = num_buildings divide = 10 } }
+				location = { destroy_building = prev }
+			}
+		}
+		# TODO: caravans flee under NCR protection (flag owb_hub_wants_ncr)
+	}
+}
+
+owb_migration.141 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.141.title
+	desc = owb_migration.141.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.141.a
+		location:kitanemuk = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.03 }
+			}
+		}
+		add_stability = stability_severe_bonus
+		add_prestige = prestige_mild_bonus
+	}
+}
+
+owb_migration.142 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.142.title
+	desc = owb_migration.142.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.142.a
+		ai_chance = { factor = 50 }
+		add_stability = stability_severe_bonus
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_right }
+		random_list = {
+			35 = { trigger_event_non_silently = owb_migration.140 }
+			65 = { trigger_event_non_silently = owb_migration.141 }
+		}
+	}
+
+	option = {
+		name = owb_migration.142.b
+		set_variable = { name = owb_hub_defended value = 1 }
+		trigger = {
+			exists = c:WBOS
+			c:WBOS = {
+				has_variable = owb_bos_campaign
+				var:owb_bos_campaign = 2
+			}
+		}
+		ai_chance = { factor = 50 }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_minor_move_to_right }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_large_move_to_left }
+		change_societal_value = { type = mysticism_vs_jurisprudence value = societal_value_move_to_left }
+		location:kitanemuk = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.02 }
+			}
+		}
+		add_stability = stability_severe_bonus
+		location:kitanemuk = {
+			add_pop = { type = pop_type:slaves size = 0.050 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		set_variable = { name = owb_hub_order_defense value = 1 }
+	}
+}
+
+owb_migration.143 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.143.title
+	desc = owb_migration.143.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.143.a
+		set_variable = { name = owb_hub_defended value = 1 }
+		ai_chance = { factor = 34 }
+		change_societal_value = { type = capital_economy_vs_traditional_economy value = societal_value_minor_move_to_left }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_minor_move_to_right }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_move_to_left }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_minor_move_to_left }
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_left }
+		change_societal_value = { type = outward_vs_inward value = societal_value_move_to_left }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_left }
+		change_gold_effect = { scale = -30 }
+		location:kitanemuk = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.005 }
+			}
+		}
+		add_prestige = prestige_weak_penalty
+		add_stability = stability_weak_penalty
+		add_stability = stability_weak_penalty
+	}
+
+	option = {
+		name = owb_migration.143.b
+		set_variable = { name = owb_hub_defended value = 1 }
+		ai_chance = { factor = 33 }
+		change_societal_value = { type = centralization_vs_decentralization value = societal_value_move_to_left }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_right }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_move_to_right }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+		change_societal_value = { type = individualism_vs_communalism value = societal_value_move_to_right }
+		change_societal_value = { type = outward_vs_inward value = societal_value_minor_move_to_right }
+		location:kitanemuk = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.05 }
+			}
+		}
+		location:kitanemuk = { change_prosperity = prosperity_weak_penalty }
+		change_gold_effect = { scale = -5 }
+		set_variable = { name = owb_hub_reluctant_ncr value = 1 }
+		# TODO: reluctance to become an NCR state later (flag owb_hub_reluctant_ncr)
+	}
+
+	option = {
+		name = owb_migration.143.c
+		set_variable = { name = owb_hub_defended value = 1 }
+		trigger = {
+			exists = c:WBOS
+			c:WBOS = {
+				has_variable = owb_bos_campaign
+				var:owb_bos_campaign = 2
+			}
+		}
+		ai_chance = { factor = 33 }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+		change_societal_value = { type = traditionalist_vs_innovative value = societal_value_minor_move_to_right }
+		change_societal_value = { type = belligerent_vs_conciliatory value = societal_value_move_to_left }
+		change_societal_value = { type = offensive_vs_defensive value = societal_value_move_to_right }
+		change_societal_value = { type = quality_vs_quantity value = societal_value_large_move_to_left }
+		change_societal_value = { type = mysticism_vs_jurisprudence value = societal_value_move_to_left }
+		location:kitanemuk = {
+			every_pop = {
+				add_pop_size = { value = pop_size multiply = -0.02 }
+			}
+		}
+		add_stability = stability_severe_bonus
+		location:kitanemuk = {
+			add_pop = { type = pop_type:slaves size = 0.050 culture = culture:supermutant_culture religion = religion:unity_faith literacy = 0.1 }
+		}
+		set_variable = { name = owb_hub_order_defense value = 1 }
+	}
+}
+
+owb_migration.144 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.144.title
+	desc = owb_migration.144.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.144.a
+		add_research_progress = research_progress_mild_bonus
+	}
+}
+
+owb_migration.145 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.145.title
+	desc = owb_migration.145.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.145.a
+		ai_chance = { factor = 50 }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_left }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_left }
+		add_political_influence = political_influence_mild_bonus
+		set_variable = { name = owb_hub_bos_contract value = 1 }
+		# TODO: exclusive supply contract content
+	}
+
+	option = {
+		name = owb_migration.145.b
+		ai_chance = { factor = 50 }
+		change_societal_value = { type = mercantilism_vs_free_trade value = societal_value_move_to_right }
+		change_societal_value = { type = aristocracy_vs_plutocracy value = societal_value_minor_move_to_right }
+		add_prestige = prestige_weak_bonus
+		set_variable = { name = owb_hub_bos_contract value = 2 }
+		# TODO: open trade content
+	}
+}
+
+# Junktown chain (JNK). 104 from .7 (existing); 151/152 are informational
+
+owb_migration.151 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.151.title
+	desc = owb_migration.151.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.151.a
+	}
+}
+
+owb_migration.152 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.152.title
+	desc = owb_migration.152.desc
+	outcome = neutral
+	fire_only_once = yes
+
+	option = {
+		name = owb_migration.152.a
+	}
+}
+
+# Ghoul refugees (informational, for the countries receiving them). TODO: refusal option after the laws rework; Redding, Broken Hills, Gecko later
+
+owb_migration.160 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.160.title
+	desc = owb_migration.160.desc
+	outcome = neutral
+
+	option = {
+		name = owb_migration.160.a
+	}
+}
+
+# Region news (informational) and the epilogue. 180 Lost Hills, 181 Necropolis fell, 182/183 Boneyard held/fell, 184/185 Hub held/fell, 186 Junktown, 170 epilogue
+
+owb_migration.180 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.180.title
+	desc = owb_migration.180.desc
+	outcome = neutral
+
+	option = {
+		name = owb_migration.180.a
+	}
+}
+
+owb_migration.181 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.181.title
+	desc = owb_migration.181.desc
+	outcome = neutral
+
+	option = {
+		name = owb_migration.181.a
+	}
+}
+
+owb_migration.182 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.182.title
+	desc = owb_migration.182.desc
+	outcome = neutral
+
+	option = {
+		name = owb_migration.182.a
+	}
+}
+
+owb_migration.183 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.183.title
+	desc = owb_migration.183.desc
+	outcome = neutral
+
+	option = {
+		name = owb_migration.183.a
+	}
+}
+
+owb_migration.184 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.184.title
+	desc = owb_migration.184.desc
+	outcome = neutral
+
+	option = {
+		name = owb_migration.184.a
+	}
+}
+
+owb_migration.185 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.185.title
+	desc = owb_migration.185.desc
+	outcome = neutral
+
+	option = {
+		name = owb_migration.185.a
+	}
+}
+
+owb_migration.186 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.186.title
+	desc = owb_migration.186.desc
+	outcome = neutral
+
+	option = {
+		name = owb_migration.186.a
+	}
+}
+
+owb_migration.170 = {
+	type = country_event
+	category = situation_event
+	title = owb_migration.170.title
+	desc = owb_migration.170.desc
+	outcome = neutral
+
+	option = {
+		name = owb_migration.170.a
+	}
+}

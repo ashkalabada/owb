@@ -1,0 +1,138 @@
+﻿namespace = owb_flavor
+
+# Arroyo. Fired by the situation "settlement_of_the_wastelands" for WST (service country).
+# Lore date: 2167 (the situation fires it every month from 2167; fire_only_once keeps it single).
+owb_flavor.1 = {
+	type = country_event
+	category = situation_event
+	title = owb_flavor.1.title
+	desc = owb_flavor.1.desc
+	outcome = neutral
+	fire_only_once = yes
+	historical_info = owb_flavor.1.historical_info
+
+	trigger = {
+		current_year >= 2167
+		location:etnemitane = { has_owner = no }
+	}
+
+	option = {
+		name = owb_flavor.1.a
+		historical_option = yes
+
+		location:etnemitane = {
+			change_location_owner = root
+			create_country_from_location = {
+				set_new_ruler = character:arroyo_chief
+				change_government_type = government_type:tribe
+				change_heir_selection = heir_selection:tribal_oldest_male
+				change_country_name = ARROYO
+				change_country_adjective = ARROYO_ADJ
+				change_country_color = map_yankee
+				save_scope_as = arroyo_country_scope
+			}
+		}
+	}
+}
+
+# waitikka. Fired by the situation "settlement_of_the_wastelands" for WST in 2185.
+owb_flavor.2 = {
+	type = country_event
+	category = situation_event
+	title = owb_flavor.2.title
+	desc = owb_flavor.2.desc
+	outcome = neutral
+	fire_only_once = yes
+	historical_info = owb_flavor.2.historical_info
+
+	trigger = {
+		current_year >= 2185
+		location:waitikka = { has_owner = no }
+	}
+
+	option = {
+		name = owb_flavor.2.a
+		historical_option = yes
+
+		location:waitikka = {
+			change_location_owner = root
+			create_country_from_location = {
+				set_new_ruler = character:bh_marcus_hasges
+				change_government_type = government_type:republic
+				change_heir_selection = heir_selection:peasant_elective
+				change_country_name = BROKEN_HILLS
+				change_country_adjective = BROKEN_HILLS_ADJ
+				change_country_color = map_kuikuro
+				save_scope_as = broken_hills_country_scope
+			}
+		}
+	}
+}
+
+# yahi. Fired by the situation "settlement_of_the_wastelands" for WST in 2230.
+owb_flavor.3 = {
+	type = country_event
+	category = situation_event
+	title = owb_flavor.3.title
+	desc = owb_flavor.3.desc
+	outcome = neutral
+	fire_only_once = yes
+	historical_info = owb_flavor.3.historical_info
+
+	trigger = {
+		current_year >= 2230
+		location:yahi = { has_owner = no }
+	}
+
+	option = {
+		name = owb_flavor.3.a
+		historical_option = yes
+
+		location:yahi = {
+			change_location_owner = root
+			create_country_from_location = {
+				set_new_ruler = character:rd_ascorti_vanamingo
+				change_government_type = government_type:republic
+				change_heir_selection = heir_selection:republic_4_year_terms
+				change_country_name = REDDING
+				change_country_adjective = REDDING_ADJ
+				change_country_color = map_noongar
+				save_scope_as = redding_country_scope
+			}
+		}
+	}
+}
+
+# winnemucca. Fired by the situation "settlement_of_the_wastelands" for WST in 2235.
+owb_flavor.4 = {
+	type = country_event
+	category = situation_event
+	title = owb_flavor.4.title
+	desc = owb_flavor.4.desc
+	outcome = neutral
+	fire_only_once = yes
+	historical_info = owb_flavor.4.historical_info
+
+	trigger = {
+		current_year >= 2235
+		location:winnemucca = { has_owner = no }
+	}
+
+	option = {
+		name = owb_flavor.4.a
+		historical_option = yes
+
+		location:winnemucca = {
+			change_location_owner = root
+			create_country_from_location = {
+				set_new_ruler = character:gk_harold_bob
+				change_government_type = government_type:republic
+				change_heir_selection = heir_selection:peasant_elective
+				change_country_name = GECKO
+				change_country_adjective = GECKO_ADJ
+				change_country_color = map_carib
+				save_scope_as = gecko_country_scope
+			}
+		}
+	}
+}

@@ -1,0 +1,5 @@
+﻿bookmark_1337 = {
+	start_date   = 2163.1.1
+	end_date     = 2300.12.31
+	setup_folder = "setup/1337"
+}
