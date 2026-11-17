@@ -165,3 +165,46 @@ chinese_culture = {
 		asian_group
 	}
 }
+
+# Рейдеры Калифорнии (Война с рейдерами). Группа культур: raider_group.
+viper_culture = {
+	language = wasteland_english_language
+
+	color = rgb { 60 120 60 }
+
+	tags = { native_american_tag north_american_gfx american_gfx }
+
+	opinions = {
+	}
+	culture_groups = {
+		raider_group
+	}
+}
+
+jackal_culture = {
+	language = wasteland_english_language
+
+	color = rgb { 150 110 50 }
+
+	tags = { native_american_tag north_american_gfx american_gfx }
+
+	opinions = {
+	}
+	culture_groups = {
+		raider_group
+	}
+}
+
+khan_culture = {
+	language = wasteland_english_language
+
+	color = rgb { 140 50 45 }
+
+	tags = { native_american_tag north_american_gfx american_gfx }
+
+	opinions = {
+	}
+	culture_groups = {
+		raider_group
+	}
+}

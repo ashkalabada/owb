@@ -1,0 +1,220 @@
+# Situation "The Raider War of California" (Fallout: OWB).
+# Starts in the first months of 2163 together with the mutant migration; launches the three
+# raider disasters in the four target cities and drives raid simulation, campaigns and migrations.
+# Escalation counters live on each affected country: owb_raider_pressure_<faction>
+# (level 2 at 10, level 3 at 15 - checked inside the disasters' on_monthly).
+
+raider_war_of_california = {
+	monthly_spawn_chance = monthly_spawn_chance_ultimate
+
+	can_start = {
+		current_year >= 2163
+		OR = {
+			exists = c:VPR
+			exists = c:JKL
+			exists = c:GKHN
+		}
+	}
+
+	outcome = {
+		name = "raider_war_complete"
+		trigger = {
+			custom_tooltip = {
+				text = raider_war_end_tt
+				NOT = { exists = c:VPR }
+				NOT = { exists = c:JKL }
+				NOT = { exists = c:GKHN }
+			}
+		}
+	}
+
+	on_start = {
+		set_variable = { name = owb_raider_deadline_vipers value = 2166 }
+		every_country = {
+			limit = {
+				OR = {
+					tag = NCR
+					tag = HUB
+					tag = JNK
+					tag = MOB
+				}
+			}
+			trigger_event_non_silently = owb_raiders.1
+		}
+	}
+
+	on_monthly = {
+		# --- Raid simulation: one attack per faction every ~6 months (1/6 chance per month) ---
+		if = {
+			limit = { exists = c:VPR }
+			random_list = {
+				1 = {
+					if = {
+						limit = { exists = c:HUB }
+						c:HUB = { trigger_event_silently = owb_raiders.18 }
+					}
+					else_if = {
+						limit = { exists = c:MOB }
+						c:MOB = { trigger_event_silently = owb_raiders.18 }
+					}
+				}
+				5 = { }
+			}
+		}
+		if = {
+			limit = { exists = c:JKL }
+			random_list = {
+				1 = {
+					if = {
+						limit = { exists = c:NCR }
+						c:NCR = { trigger_event_silently = owb_raiders.18 }
+					}
+					else_if = {
+						limit = { exists = c:JNK }
+						c:JNK = { trigger_event_silently = owb_raiders.18 }
+					}
+				}
+				5 = { }
+			}
+		}
+		if = {
+			limit = { exists = c:GKHN }
+			random_list = {
+				1 = {
+					if = {
+						limit = { exists = c:HUB }
+						c:HUB = { trigger_event_silently = owb_raiders.18 }
+					}
+					else_if = {
+						limit = { exists = c:JNK }
+						c:JNK = { trigger_event_silently = owb_raiders.18 }
+					}
+					else_if = {
+						limit = { exists = c:MOB }
+						c:MOB = { trigger_event_silently = owb_raiders.18 }
+					}
+				}
+				5 = { }
+			}
+		}
+
+		# --- Vipers branch: mutant probe on Lost Hills opens the BoS window (fires once) ---
+		if = {
+			limit = {
+				exists = c:WBOS
+				NOT = { has_variable = owb_raider_lost_hills_flagged }
+			}
+			c:WBOS = { trigger_event_non_silently = owb_raiders.4 }
+		}
+		# Deadline: no BoS campaign against the Vipers by 2166 -> pressure +5 for HUB and MOB
+		if = {
+			limit = {
+				current_year >= 2166
+				NOT = { has_variable = owb_raider_viper_deadline_done }
+				OR = {
+					NOT = { exists = c:WBOS }
+					c:WBOS = { NOT = { has_variable = owb_raider_viper_campaign } }
+				}
+			}
+			set_variable = { name = owb_raider_viper_deadline_done value = 1 }
+			every_country = {
+				limit = {
+					OR = {
+						tag = HUB
+						tag = MOB
+					}
+					has_variable = owb_raider_pressure_vipers
+				}
+				change_variable = { name = owb_raider_pressure_vipers add = 5 }
+				trigger_event_non_silently = owb_raiders.16
+			}
+		}
+
+		# --- Jackals weakened enough -> the Khans attack them (fires once) ---
+		if = {
+			limit = {
+				exists = c:JKL
+				exists = c:GKHN
+				NOT = { has_variable = owb_raider_khan_attack_jackals_done }
+				var:owb_raider_jackal_weakness >= 5
+			}
+			set_variable = { name = owb_raider_khan_attack_jackals_done value = 1 }
+			every_country = {
+				limit = {
+					OR = {
+						tag = NCR
+						tag = JNK
+					}
+				}
+				trigger_event_non_silently = owb_raiders.10
+			}
+			if = {
+				limit = { exists = c:GKHN }
+				c:GKHN = { trigger_event_non_silently = owb_raiders.10 }
+			}
+		}
+
+		# --- Jackals gone -> the Khans are exhausted, Shady Sands sees its chance (fires once) ---
+		if = {
+			limit = {
+				exists = c:GKHN
+				NOT = { exists = c:JKL }
+				NOT = { has_variable = owb_raider_khans_exhausted_flagged }
+			}
+			set_variable = { name = owb_raider_khans_exhausted_flagged value = 1 }
+			if = {
+				limit = { exists = c:NCR }
+				c:NCR = { trigger_event_non_silently = owb_raiders.11 }
+			}
+		}
+	}
+
+	on_ended = {
+		# Clean up the situation-level variables
+		remove_variable = owb_raider_deadline_vipers
+		remove_variable = owb_raider_jackal_weakness
+		remove_variable = owb_raider_lost_hills_flagged
+		remove_variable = owb_raider_viper_deadline_done
+		remove_variable = owb_raider_khan_attack_jackals_done
+		remove_variable = owb_raider_khans_exhausted_flagged
+		# End all remaining raider disasters and wipe the counters
+		every_country = {
+			limit = {
+				OR = {
+					tag = NCR
+					tag = HUB
+					tag = JNK
+					tag = MOB
+				}
+			}
+			end_disaster = vipers_raiding_disaster
+			end_disaster = jackals_raiding_disaster
+			end_disaster = khans_raiding_disaster
+			if = {
+				limit = { has_variable = owb_raider_pressure_vipers }
+				remove_variable = owb_raider_pressure_vipers
+			}
+			if = {
+				limit = { has_variable = owb_raider_pressure_jackals }
+				remove_variable = owb_raider_pressure_jackals
+			}
+			if = {
+				limit = { has_variable = owb_raider_pressure_khans }
+				remove_variable = owb_raider_pressure_khans
+			}
+		}
+		# Epilogue event for the whole region
+		every_country = {
+			limit = {
+				OR = {
+					tag = NCR
+					tag = HUB
+					tag = JNK
+					tag = MOB
+					tag = WBOS
+				}
+			}
+			trigger_event_non_silently = owb_raiders.15
+		}
+	}
+}
