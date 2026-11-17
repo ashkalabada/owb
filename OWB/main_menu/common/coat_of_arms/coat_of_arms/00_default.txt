@@ -1,17 +1,195 @@
-WBOS_stripes = {
+﻿WBOS = {
 	pattern = "pattern_solid.dds"
 	color1 = "red_dark"
 	color2 = "red_scarlet"
 	color3 = "white"
 
 	textured_emblem = {
-		texture = "BOS.dds"
+		texture = "WBOS.dds"
 		instance = {
 			position = { 0.5 0.5 }
 			scale = { 1.0 1.0 }
 		}
 	}
 }
+
 NCR = {
-	pattern = "new_flag.dds"
+	pattern = "pattern_solid.dds"
+	color1 = "red_dark"
+	color2 = "red_scarlet"
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "NCR.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
 }
+
+JNK = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 150 95 50 }
+	color2 = rgb { 170 115 70 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "JNK.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+HUB = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 110 70 140 }
+	color2 = rgb { 130 90 160 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "HUB.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+MOB = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 55 55 65 }
+	color2 = rgb { 75 75 85 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "MOB.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+DGLW = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 190 205 70 }
+	color2 = rgb { 210 225 90 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "DGLW.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+ENCL = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 20 25 40 }
+	color2 = rgb { 35 40 60 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "ENCL.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+WST = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 100 100 100 }
+	color2 = rgb { 130 130 130 }
+	color3 = "white"
+
+#	textured_emblem = {
+#		texture = "WST.dds"
+#		instance = {
+#			position = { 0.5 0.5 }
+#			scale = { 1.0 1.0 }
+#		}
+#	}
+}
+
+UNI = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 80 140 50 }
+	color2 = rgb { 105 165 70 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "UNI.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+NEC = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 140 145 110 }
+	color2 = rgb { 165 170 135 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "NEC.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+VCY = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 60 120 190 }
+	color2 = rgb { 80 140 210 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "VCY.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+RNO = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 200 70 120 }
+	color2 = rgb { 220 90 140 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "RNO.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+SHY = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 190 40 50 }
+	color2 = rgb { 210 60 70 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "SHY.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+

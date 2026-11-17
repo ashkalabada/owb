@@ -1,10 +1,10 @@
-WBOS = { 
+﻿WBOS = {
 	flag_definition = {
-		coa = WBOS_stripes								
-		subject_canton = WBOS					
-		allow_overlord_canton = yes				
-		coa_with_overlord_canton = WBOS_stripes
-		priority = 1							
+		coa = WBOS
+		subject_canton = WBOS
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = WBOS
+		priority = 1
 	}
 }
 
@@ -17,3 +17,114 @@ NCR = {
 		priority = 1
 	}
 }
+
+JNK = {
+	flag_definition = {
+		coa = JNK
+		subject_canton = JNK
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = JNK
+		priority = 1
+	}
+}
+
+HUB = {
+	flag_definition = {
+		coa = HUB
+		subject_canton = HUB
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = HUB
+		priority = 1
+	}
+}
+
+MOB = {
+	flag_definition = {
+		coa = MOB
+		subject_canton = MOB
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = MOB
+		priority = 1
+	}
+}
+
+DGLW = {
+	flag_definition = {
+		coa = DGLW
+		subject_canton = DGLW
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = DGLW
+		priority = 1
+	}
+}
+
+ENCL = {
+	flag_definition = {
+		coa = ENCL
+		subject_canton = ENCL
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = ENCL
+		priority = 1
+	}
+}
+
+WST = {
+	flag_definition = {
+		coa = WST
+		subject_canton = WST
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = WST
+		priority = 1
+	}
+}
+
+UNI = {
+	flag_definition = {
+		coa = UNI
+		subject_canton = UNI
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = UNI
+		priority = 1
+	}
+}
+
+NEC = {
+	flag_definition = {
+		coa = NEC
+		subject_canton = NEC
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = NEC
+		priority = 1
+	}
+}
+
+VCY = {
+	flag_definition = {
+		coa = VCY
+		subject_canton = VCY
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = VCY
+		priority = 1
+	}
+}
+
+RNO = {
+	flag_definition = {
+		coa = RNO
+		subject_canton = RNO
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = RNO
+		priority = 1
+	}
+}
+
+SHY = {
+	flag_definition = {
+		coa = SHY
+		subject_canton = SHY
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = SHY
+		priority = 1
+	}
+}
+
