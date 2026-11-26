@@ -1,0 +1,58 @@
+﻿# on_actions for the "War with the Raiders of California" situation (Fallout: OWB).
+# Spawns the raider factions right after game start (2163.1.1):
+#   JKL  (Jackals) -> timbisha
+#   GKHN (Khans)   -> pah_rimpi
+#   VPR  (Vipers)  -> no state; their raids on HUB/MOB are event-simulated (design doc sec. 3.3).
+# NOTE: on_actions scope/pulse names to be verified against vanilla + effects.log on first load.
+
+on_monthly_pulse = {
+	if = {
+		limit = {
+			current_year <= 2164
+			NOT = { has_global_variable = owb_raiders_spawn_done }
+		}
+		set_global_variable = { name = owb_raiders_spawn_done value = yes }
+		# Jackals -> timbisha
+		if = {
+			limit = { location:timbisha = { has_owner = no } }
+			c:WST = {
+				location:timbisha = {
+					change_location_owner = root
+					create_country_from_location = {
+						set_new_ruler = random = yes
+						change_government_type = government_type:monarchy
+						change_heir_selection = heir_selection:general_heir_selection
+						change_country_name = JKL
+						change_country_adjective = JKL_ADJ
+						change_country_color = map_carib
+						save_scope_as = jackals_country_scope
+					}
+				}
+			}
+		}
+		else = {
+			location:timbisha = { owner = { set_country_name = JKL } }
+		}
+		# Khans -> pah_rimpi
+		if = {
+			limit = { location:pah_rimpi = { has_owner = no } }
+			c:WST = {
+				location:pah_rimpi = {
+					change_location_owner = root
+					create_country_from_location = {
+						set_new_ruler = random = yes
+						change_government_type = government_type:monarchy
+						change_heir_selection = heir_selection:general_heir_selection
+						change_country_name = GKHN
+						change_country_adjective = GKHN_ADJ
+						change_country_color = map_carib
+						save_scope_as = khans_country_scope
+					}
+				}
+			}
+		}
+		else = {
+			location:pah_rimpi = { owner = { set_country_name = GKHN } }
+		}
+	}
+}

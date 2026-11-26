@@ -552,3 +552,12 @@ l_russian:
  wasteland_rock_faith_ADJ: "Пустошного рок"
  chinese_mentality_faith_ADJ: "Китайского менталитет"
  hubology_faith_ADJ: "Хабологическ"
+
+# --- Raider War (owb_raiders) ---
+ owb_raiders_1_t: "Активность рейдеров нарастает"
+ raider_war_complete: "Война с рейдерами Калифорнии"
+ raider_war_end_tt: "Все три исходные рейдерские группировки (Гадюки, Шакалы, Ханы) больше не существуют."
+ raider_pressure_level_1_tt: "Рейдеры прощупывают оборону. Давление растёт медленно."
+ raider_pressure_level_2_tt: "Рейдеры обнаглели: распространяются attrition, голод и беспокойство."
+ raider_pressure_level_3_tt: "Открытая рейдерская война: рынки задыхаются, торговля угасает."
+ bos_viper_campaign_allow_tt: "Лост-Хиллс отстоян, и наступил не позднее 2166 года."

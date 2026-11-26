@@ -1,0 +1,22 @@
+﻿# Raider factions of the "War with the Raiders of California" situation (Fallout: OWB).
+# VCY and RNO tags are taken in this mod, so the Khans use GKHN (KHN exists in vanilla).
+# Cultures: one per faction (viper/jackal/khan_culture, raider_group).
+# Religions: banditry_faith for Vipers & Jackals, wasteland_rock_faith for the Khans.
+# Provinces: timbisha (Jackals), pah_rimpi (Khans). The Vipers have no state -
+# their threat is simulated by events + the city disasters (per design doc).
+
+JKL = {
+	color = rgb { 150 110 50 }
+	color2 = rgb { 170 130 70 }
+
+	culture_definition = jackal_culture
+	religion_definition = banditry_faith
+}
+
+GKHN = {
+	color = rgb { 140 50 45 }
+	color2 = rgb { 160 70 65 }
+
+	culture_definition = khan_culture
+	religion_definition = wasteland_rock_faith
+}

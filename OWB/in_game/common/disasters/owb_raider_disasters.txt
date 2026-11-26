@@ -29,12 +29,14 @@ vipers_raiding_disaster = {
 		is_raider_viper_threat_active_trigger = no
 	}
 
+	# Level 1 baseline (all four cities). Levels 2 and 3 are applied through country
+	# modifiers granted by owb_raiders.19 / .20 once the pressure counter passes 10 / 15.
 	modifier = {
-		# Level 1 baseline
 		pop_join_rebel_threshold = 0.02
 		global_migration_attraction = -0.10
-		# TODO(level 2): local_max_attrition / local_unrest / hostile_food_multiplier
-		# TODO(level 3): market access & trade capacity penalties for trade cities
+		global_monthly_population_growth = -0.05
+		global_local_monthly_prosperity_change = -0.10
+		global_monthly_control = -0.05
 	}
 
 	on_start = {
@@ -44,6 +46,22 @@ vipers_raiding_disaster = {
 
 	on_monthly = {
 		change_variable = { name = owb_raider_pressure_vipers add = 1 }
+		if = {
+			limit = {
+				var:owb_raider_pressure_vipers >= 10
+				NOT = { has_variable = owb_raider_escalated_to_2_vipers }
+			}
+			set_variable = { name = owb_raider_escalated_to_2_vipers value = yes }
+			trigger_event_non_silently = owb_raiders.19
+		}
+		if = {
+			limit = {
+				var:owb_raider_pressure_vipers >= 15
+				NOT = { has_variable = owb_raider_escalated_to_3_vipers }
+			}
+			set_variable = { name = owb_raider_escalated_to_3_vipers value = yes }
+			trigger_event_non_silently = owb_raiders.20
+		}
 		if = {
 			limit = { var:owb_raider_pressure_vipers >= 15 }
 			custom_tooltip = raider_pressure_level_3_tt
@@ -99,6 +117,22 @@ jackals_raiding_disaster = {
 	on_monthly = {
 		change_variable = { name = owb_raider_pressure_jackals add = 1 }
 		if = {
+			limit = {
+				var:owb_raider_pressure_jackals >= 10
+				NOT = { has_variable = owb_raider_escalated_to_2_jackals }
+			}
+			set_variable = { name = owb_raider_escalated_to_2_jackals value = yes }
+			trigger_event_non_silently = owb_raiders.19
+		}
+		if = {
+			limit = {
+				var:owb_raider_pressure_jackals >= 15
+				NOT = { has_variable = owb_raider_escalated_to_3_jackals }
+			}
+			set_variable = { name = owb_raider_escalated_to_3_jackals value = yes }
+			trigger_event_non_silently = owb_raiders.20
+		}
+		if = {
 			limit = { var:owb_raider_pressure_jackals >= 15 }
 			custom_tooltip = raider_pressure_level_3_tt
 		}
@@ -153,6 +187,22 @@ khans_raiding_disaster = {
 
 	on_monthly = {
 		change_variable = { name = owb_raider_pressure_khans add = 1 }
+		if = {
+			limit = {
+				var:owb_raider_pressure_khans >= 10
+				NOT = { has_variable = owb_raider_escalated_to_2_khans }
+			}
+			set_variable = { name = owb_raider_escalated_to_2_khans value = yes }
+			trigger_event_non_silently = owb_raiders.19
+		}
+		if = {
+			limit = {
+				var:owb_raider_pressure_khans >= 15
+				NOT = { has_variable = owb_raider_escalated_to_3_khans }
+			}
+			set_variable = { name = owb_raider_escalated_to_3_khans value = yes }
+			trigger_event_non_silently = owb_raiders.20
+		}
 		if = {
 			limit = { var:owb_raider_pressure_khans >= 15 }
 			custom_tooltip = raider_pressure_level_3_tt
