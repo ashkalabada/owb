@@ -128,3 +128,43 @@ SHY = {
 	}
 }
 
+ARRY = {
+	flag_definition = {
+		coa = ARRY
+		subject_canton = ARRY
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = ARRY
+		priority = 1
+	}
+}
+
+BRKN = {
+	flag_definition = {
+		coa = BRKN
+		subject_canton = BRKN
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = BRKN
+		priority = 1
+	}
+}
+
+REDD = {
+	flag_definition = {
+		coa = REDD
+		subject_canton = REDD
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = REDD
+		priority = 1
+	}
+}
+
+GEKK = {
+	flag_definition = {
+		coa = GEKK
+		subject_canton = GEKK
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = GEKK
+		priority = 1
+	}
+}
+

@@ -193,3 +193,64 @@ SHY = {
 	}
 }
 
+ARRY = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 140 100 60 }
+	color2 = rgb { 160 120 80 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "ARRY.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+BRKN = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 110 120 70 }
+	color2 = rgb { 130 140 90 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "BRKN.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+REDD = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 200 160 40 }
+	color2 = rgb { 220 180 60 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "REDD.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+GEKK = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 165 185 90 }
+	color2 = rgb { 185 205 110 }
+	color3 = "white"
+
+	textured_emblem = {
+		texture = "GEKK.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+}
+
+

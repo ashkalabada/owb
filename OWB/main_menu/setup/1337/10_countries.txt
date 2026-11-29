@@ -258,7 +258,7 @@ countries = {
 			individualism_vs_communalism = 90
 			outward_vs_inward = 40
 			mysticism_vs_jurisprudence = 40
-			ruler = random
+			ruler = uni_gammorin
 		}
 		capital = gashowu
 	}

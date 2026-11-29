@@ -1,0 +1,82 @@
+﻿situation_panel = {
+
+	##################################### TOP HEADER #####################################
+
+	blockoverride "situation_header_left" {
+		country_flag_small = {
+			visible = "[GetCountry('UNI').IsValid]"
+			datacontext = "[GetCountry('UNI')]"
+		}
+
+		expand = {}
+	}
+
+	##################################### MAIN IMAGE #####################################
+
+	blockoverride "situation_panel_image" {
+		using = one_country_header_template
+
+		blockoverride "CountryContext" {
+			datacontext = "[GetCountry('UNI')]"
+		}
+		blockoverride "character_portrait_anchor" {
+			parentanchor = bottom|left
+		}
+		blockoverride "character_religion_visibility" {
+			visible = no
+		}
+		blockoverride "character_name_maximumsize" {
+			maximumsize = { 270 -1 }
+		}
+		blockoverride "country_header_extra" {
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 10 10 }
+				spacing = 8
+				expand = {}
+			}
+		}
+	}
+
+	##################################### SUBHEADER #####################################
+
+	blockoverride "situation_subheader_content" {}
+
+	##################################### MAIN CONTENT #####################################
+
+	blockoverride "situation_panel_main_content" {
+
+		horizontal_scroll_card = {
+			blockoverride "card_visible" {
+				visible = "[And(GetCountry('UNI').IsValid, GetCountry('UNI').MakeScope.GetVariable('owb_migration_stage').IsSet)]"
+			}
+
+			blockoverride "text_top" {
+				text = "OWB_MIGRATION_PROGRESS"
+				default_format = "#yellow_titles"
+			}
+			blockoverride "text_bottom" {
+				text = "OWB_MIGRATION_ROUTE"
+			}
+
+			blockoverride "number_right" {
+				expand = {}
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 30 }
+					autoresize = no
+					align = center|nobaseline
+					text = "[GetCountry('UNI').MakeScope.GetVariable('owb_migration_stage').GetValue|0]"
+				}
+
+				progressbar = {
+					size = { 100 10 }
+					using = morale_progressbar_bar
+					value = "[Multiply_float(FixedPointToFloat(GetCountry('UNI').MakeScope.GetVariable('owb_migration_stage').GetValue), '(float)3.846')]"
+				}
+				expand = {}
+			}
+		}
+	}
+}

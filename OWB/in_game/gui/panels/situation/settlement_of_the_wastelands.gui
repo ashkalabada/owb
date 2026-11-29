@@ -1,0 +1,85 @@
+﻿situation_panel = {
+
+	##################################### MAIN IMAGE #####################################
+
+	# DEFAULT
+
+	##################################### SUBHEADER #####################################
+
+	blockoverride "situation_subheader_content" {}
+
+	##################################### MAIN CONTENT #####################################
+
+	blockoverride "situation_panel_main_content" {
+		situation_fancy_two_line_card = {
+			block "card_datacontext" { }
+
+			blockoverride "left_flag_properties" {
+				datacontext = "[GetCountry('ARRY')]"
+				visible = "[Country.IsValid]"
+			}
+			blockoverride "left_bottom_flag" { }
+			blockoverride "left_top_text" {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				visible = "[GetCountry('ARRY').IsValid]"
+				text = "[GetCountry('ARRY').GetName]"
+			}
+			blockoverride "left_bottom_text" {
+				visible = "[GetCountry('ARRY').IsValid]"
+				text = "OWB_ARRY_CAPITAL"
+			}
+
+			blockoverride "right_flag_properties" {
+				datacontext = "[GetCountry('BRKN')]"
+				visible = "[Country.IsValid]"
+			}
+			blockoverride "right_bottom_flag" { }
+			blockoverride "right_top_text" {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				visible = "[GetCountry('BRKN').IsValid]"
+				text = "[GetCountry('BRKN').GetName]"
+			}
+			blockoverride "right_bottom_text" {
+				visible = "[GetCountry('BRKN').IsValid]"
+				text = "OWB_BRKN_CAPITAL"
+			}
+		}
+		situation_fancy_two_line_card = {
+			block "card_datacontext" { }
+
+			blockoverride "left_flag_properties" {
+				datacontext = "[GetCountry('REDD')]"
+				visible = "[Country.IsValid]"
+			}
+			blockoverride "left_bottom_flag" { }
+			blockoverride "left_top_text" {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				visible = "[GetCountry('REDD').IsValid]"
+				text = "[GetCountry('REDD').GetName]"
+			}
+			blockoverride "left_bottom_text" {
+				visible = "[GetCountry('REDD').IsValid]"
+				text = "OWB_REDD_CAPITAL"
+			}
+
+			blockoverride "right_flag_properties" {
+				datacontext = "[GetCountry('GEKK')]"
+				visible = "[Country.IsValid]"
+			}
+			blockoverride "right_bottom_flag" { }
+			blockoverride "right_top_text" {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				visible = "[GetCountry('GEKK').IsValid]"
+				text = "[GetCountry('GEKK').GetName]"
+			}
+			blockoverride "right_bottom_text" {
+				visible = "[GetCountry('GEKK').IsValid]"
+				text = "OWB_GEKK_CAPITAL"
+			}
+		}
+	}
+}
