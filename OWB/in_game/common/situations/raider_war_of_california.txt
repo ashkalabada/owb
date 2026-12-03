@@ -7,29 +7,49 @@
 raider_war_of_california = {
 	monthly_spawn_chance = monthly_spawn_chance_ultimate
 
+	# The Vipers have no state (design doc): their threat is simulated by events and the
+	# city disasters, so the situation gates on the Jackal/Khan spawns from on_actions.
 	can_start = {
 		current_year >= 2163
 		OR = {
-			exists = c:VPR
 			exists = c:JKL
 			exists = c:GKHN
 		}
 	}
 
+	# Canonical end: all three original factions gone. Forced end in 2280 unless all
+	# three originals still exist (then the situation runs until they are destroyed).
+	# Settled successor states do not count as original factions.
 	outcome = {
 		name = "raider_war_complete"
 		trigger = {
 			custom_tooltip = {
 				text = raider_war_end_tt
-				NOT = { exists = c:VPR }
 				NOT = { exists = c:JKL }
 				NOT = { exists = c:GKHN }
 			}
 		}
 	}
 
+	outcome = {
+		name = "raider_war_forced_end"
+		trigger = {
+			custom_tooltip = {
+				text = raider_war_forced_end_tt
+				current_year >= 2280
+				OR = {
+					NOT = { exists = c:JKL }
+					NOT = { exists = c:GKHN }
+				}
+			}
+		}
+	}
+
 	on_start = {
 		set_variable = { name = owb_raider_deadline_vipers value = 2166 }
+		# Jackal weakening tracker (situation scope): raised by countermeasure decisions,
+		# beaten-off raids and ignored-threat events; the Khans attack once it reaches 5.
+		set_variable = { name = owb_raider_jackal_weakness value = 0 }
 		every_country = {
 			limit = {
 				OR = {

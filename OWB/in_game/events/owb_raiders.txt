@@ -45,6 +45,23 @@ owb_raiders.1 = {
 
 	option = {
 		name = owb_raiders.1.a
+
+		# The Khans raid the Boneyard and the Hub as well: extra pressure for both (design doc).
+		if = {
+			limit = { exists = c:GKHN }
+			c:MOB = {
+				if = {
+					limit = { has_variable = owb_raider_pressure_khans }
+					change_variable = { name = owb_raider_pressure_khans add = 5 }
+				}
+			}
+			c:HUB = {
+				if = {
+					limit = { has_variable = owb_raider_pressure_khans }
+					change_variable = { name = owb_raider_pressure_khans add = 5 }
+				}
+			}
+		}
 	}
 }
 
@@ -198,8 +215,15 @@ owb_raiders.18 = {
 			}
 			random_list = {
 				60 = {
-					# Raid beaten off
+					# Raid beaten off: the militia bloods the raiders, feeding the
+					# Jackal weakening tracker that opens the Khans' window (>= 5).
 					add_prestige = 5
+					if = {
+						limit = { has_variable = owb_raider_pressure_jackals }
+						situation:raider_war_of_california = {
+							change_variable = { name = owb_raider_jackal_weakness add = 1 }
+						}
+					}
 				}
 				40 = {
 					# Raid gets through: extra pressure toward the next disaster level
@@ -222,7 +246,8 @@ owb_raiders.18 = {
 	}
 }
 
-# Escalation to level 2 (pressure >= 10).
+# Escalation to level 2 (pressure >= 10). Fires from all three disasters: the added
+# modifiers are faction-specific so only the relevant counter is raised.
 owb_raiders.19 = {
 	type = country_event
 	title = owb_raiders.19.title
@@ -232,6 +257,15 @@ owb_raiders.19 = {
 	option = {
 		name = owb_raiders.19.a
 		add_country_modifier = { name = raider_pressure_level_2 desc = raider_pressure_level_2_desc days = until_disaster_end }
+		# Ignored raids bleed into the Jackal weakening tracker (situation scope, Khans' window at 5).
+		situation:raider_war_of_california = {
+			if = {
+				limit = {
+					ROOT = { has_variable = owb_raider_pressure_jackals }
+				}
+				change_variable = { name = owb_raider_jackal_weakness add = 1 }
+			}
+		}
 	}
 }
 
