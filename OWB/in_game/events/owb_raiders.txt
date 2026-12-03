@@ -1,0 +1,338 @@
+﻿namespace = owb_raiders
+
+# =====================================================================
+# "War with the Raiders of California" - event backbone (Fallout: OWB).
+# Referenced by situation raider_war_of_california and the three disasters.
+# IDs: .1 start notice | .4 mutant probe on Lost Hills | .10 Khans attack Jackals
+#      .11 Khans exhausted notice | .15 epilogue | .16 deadline penalty
+#      .17 disaster start notice | .18 simulated raid | .19/.20 escalation
+#      .24/.25/.26 disaster end cleanup (vipers/jackals/khans)
+# All texts are placeholders pending final localization pass.
+# =====================================================================
+
+# Fired for NCR/HUB/JNK/MOB by the situation on_start: the raids begin.
+owb_raiders.1 = {
+	type = country_event
+	category = situation_event
+	title = owb_raiders.1.title
+	desc = owb_raiders.1.desc
+	outcome = negative
+	fire_only_once = yes
+
+	trigger = {
+		OR = {
+			tag = NCR
+			tag = HUB
+			tag = JNK
+			tag = MOB
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { OR = { tag = HUB tag = MOB } }
+			start_disaster = vipers_raiding_disaster
+		}
+		if = {
+			limit = { OR = { tag = NCR tag = JNK } }
+			start_disaster = jackals_raiding_disaster
+		}
+		if = {
+			limit = { OR = { tag = HUB tag = JNK tag = MOB } }
+			start_disaster = khans_raiding_disaster
+		}
+	}
+
+	option = {
+		name = owb_raiders.1.a
+
+		# The Khans raid the Boneyard and the Hub as well: extra pressure for both (design doc).
+		if = {
+			limit = { exists = c:GKHN }
+			c:MOB = {
+				if = {
+					limit = { has_variable = owb_raider_pressure_khans }
+					change_variable = { name = owb_raider_pressure_khans add = 5 }
+				}
+			}
+			c:HUB = {
+				if = {
+					limit = { has_variable = owb_raider_pressure_khans }
+					change_variable = { name = owb_raider_pressure_khans add = 5 }
+				}
+			}
+		}
+	}
+}
+
+# BoS: mutants probe Lost Hills. A randomised defence; success sets the campaign flag.
+owb_raiders.4 = {
+	type = country_event
+	category = situation_event
+	title = owb_raiders.4.title
+	desc = owb_raiders.4.desc
+	outcome = neutral
+	fire_only_once = yes
+	location_backdrop = { backdrop_preset = backdrop_field_survey }
+
+	trigger = {
+		tag = WBOS
+	}
+
+	option = {
+		name = owb_raiders.4.a
+		custom_tooltip = owb_raiders.4.tt
+		hidden_effect = {
+			random_list = {
+				70 = {
+					set_variable = { name = owb_raider_lost_hills_defended value = yes }
+					situation:raider_war_of_california = {
+						set_variable = { name = owb_raider_lost_hills_flagged value = yes }
+					}
+					add_stability = 0.5
+				}
+				30 = {
+					add_stability = -0.5
+					add_prestige = -25
+				}
+			}
+		}
+	}
+}
+
+# Situation fires this for NCR/JNK/GKHN when the Jackals are weakened enough:
+# the Khans move against the Jackals. War is declared via a scripted diplomacy effect
+# (TODO: verify declare_war syntax against vanilla before enabling for AI).
+owb_raiders.10 = {
+	type = country_event
+	category = situation_event
+	title = owb_raiders.10.title
+	desc = owb_raiders.10.desc
+	outcome = negative
+
+	trigger = {
+		OR = { tag = NCR tag = JNK tag = GKHN }
+		exists = c:JKL
+		exists = c:GKHN
+	}
+
+	option = {
+		name = owb_raiders.10.a
+		if = {
+			limit = { tag = GKHN }
+			# TODO(verify): declare war on JKL here once the exact effect is confirmed.
+			set_variable = { name = owb_raider_khan_jackal_war value = yes }
+		}
+	}
+}
+
+# Jackals gone -> the Khans are exhausted; Shady Sands sees its chance.
+owb_raiders.11 = {
+	type = country_event
+	category = situation_event
+	title = owb_raiders.11.title
+	desc = owb_raiders.11.desc
+	outcome = positive
+	fire_only_once = yes
+
+	trigger = {
+		tag = NCR
+		NOT = { exists = c:JKL }
+		exists = c:GKHN
+	}
+
+	option = {
+		name = owb_raiders.11.a
+		set_variable = { name = owb_raider_khans_weakened value = yes }
+	}
+}
+
+# Epilogue for the region when the situation ends.
+owb_raiders.15 = {
+	type = country_event
+	category = situation_event
+	title = owb_raiders.15.title
+	desc = owb_raiders.15.desc
+	outcome = positive
+	fire_only_once = yes
+
+	option = {
+		name = owb_raiders.15.a
+		add_stability = 0.5
+	}
+}
+
+# Deadline 2166: BoS failed to launch the Viper campaign - pressure +5 was applied
+# by the situation; this is the flavour notification for HUB/MOB.
+owb_raiders.16 = {
+	type = country_event
+	category = situation_event
+	title = owb_raiders.16.title
+	desc = owb_raiders.16.desc
+	outcome = negative
+
+	trigger = {
+		OR = { tag = HUB tag = MOB }
+	}
+
+	option = {
+		name = owb_raiders.16.a
+	}
+}
+
+# Disaster started (any faction): short notice so the player knows why modifiers appeared.
+owb_raiders.17 = {
+	type = country_event
+	category = situation_event
+	title = owb_raiders.17.title
+	desc = owb_raiders.17.desc
+	outcome = negative
+
+	option = {
+		name = owb_raiders.17.a
+	}
+}
+
+# Simulated raid (situation on_monthly, ~once per 6 months per faction).
+# Success chance scales down with the current pressure level; failure adds extra pressure.
+owb_raiders.18 = {
+	type = country_event
+	title = owb_raiders.18.title
+	desc = owb_raiders.18.desc
+	outcome = neutral
+
+	trigger = {
+		OR = { tag = NCR tag = HUB tag = JNK tag = MOB }
+	}
+
+	option = {
+		name = owb_raiders.18.a
+		custom_tooltip = owb_raiders.18.tt
+		hidden_effect = {
+			every_owned_location = {
+				limit = { location = capital_scope }
+				add_local_prosperity = -10
+			}
+			random_list = {
+				60 = {
+					# Raid beaten off: the militia bloods the raiders, feeding the
+					# Jackal weakening tracker that opens the Khans' window (>= 5).
+					add_prestige = 5
+					if = {
+						limit = { has_variable = owb_raider_pressure_jackals }
+						situation:raider_war_of_california = {
+							change_variable = { name = owb_raider_jackal_weakness add = 1 }
+						}
+					}
+				}
+				40 = {
+					# Raid gets through: extra pressure toward the next disaster level
+					if = {
+						limit = { has_variable = owb_raider_pressure_vipers }
+						change_variable = { name = owb_raider_pressure_vipers add = 2 }
+					}
+					if = {
+						limit = { has_variable = owb_raider_pressure_jackals }
+						change_variable = { name = owb_raider_pressure_jackals add = 2 }
+					}
+					if = {
+						limit = { has_variable = owb_raider_pressure_khans }
+						change_variable = { name = owb_raider_pressure_khans add = 2 }
+					}
+					add_treasury_income = -20
+				}
+			}
+		}
+	}
+}
+
+# Escalation to level 2 (pressure >= 10). Fires from all three disasters: the added
+# modifiers are faction-specific so only the relevant counter is raised.
+owb_raiders.19 = {
+	type = country_event
+	title = owb_raiders.19.title
+	desc = owb_raiders.19.desc
+	outcome = negative
+
+	option = {
+		name = owb_raiders.19.a
+		add_country_modifier = { name = raider_pressure_level_2 desc = raider_pressure_level_2_desc days = until_disaster_end }
+		# Ignored raids bleed into the Jackal weakening tracker (situation scope, Khans' window at 5).
+		situation:raider_war_of_california = {
+			if = {
+				limit = {
+					ROOT = { has_variable = owb_raider_pressure_jackals }
+				}
+				change_variable = { name = owb_raider_jackal_weakness add = 1 }
+			}
+		}
+	}
+}
+
+# Escalation to level 3 (pressure >= 15). Replaces the level 2 modifier.
+owb_raiders.20 = {
+	type = country_event
+	title = owb_raiders.20.title
+	desc = owb_raiders.20.desc
+	outcome = negative
+
+	option = {
+		name = owb_raiders.20.a
+		remove_country_modifier = raider_pressure_level_2
+		add_country_modifier = { name = raider_pressure_level_3 desc = raider_pressure_level_3_desc days = until_disaster_end }
+	}
+}
+
+# Cleanup hooks fired from the disasters' on_end (vipers / jackals / khans).
+owb_raiders.24 = {
+	type = country_event
+	title = owb_raiders.24.title
+	desc = owb_raiders.24.desc
+	outcome = positive
+	is_hidden = yes
+
+	option = {
+		name = owb_raiders.24.a
+		remove_country_modifier = raider_pressure_level_2
+		remove_country_modifier = raider_pressure_level_3
+		if = { limit = { has_variable = owb_raider_escalated_to_2_vipers } remove_variable = owb_raider_escalated_to_2_vipers }
+		if = { limit = { has_variable = owb_raider_escalated_to_3_vipers } remove_variable = owb_raider_escalated_to_3_vipers }
+	}
+}
+
+owb_raiders.25 = {
+	type = country_event
+	title = owb_raiders.25.title
+	desc = owb_raiders.25.desc
+	outcome = positive
+	is_hidden = yes
+
+	option = {
+		name = owb_raiders.25.a
+		remove_country_modifier = raider_pressure_level_2
+		remove_country_modifier = raider_pressure_level_3
+		if = { limit = { has_variable = owb_raider_escalated_to_2_jackals } remove_variable = owb_raider_escalated_to_2_jackals }
+		if = { limit = { has_variable = owb_raider_escalated_to_3_jackals } remove_variable = owb_raider_escalated_to_3_jackals }
+		# The Khans are spent after breaking the Jackals - Shady Sands' window opens.
+		if = {
+			limit = { tag = NCR }
+			set_variable = { name = owb_raider_khans_weakened value = yes }
+		}
+	}
+}
+
+owb_raiders.26 = {
+	type = country_event
+	title = owb_raiders.26.title
+	desc = owb_raiders.26.desc
+	outcome = positive
+	is_hidden = yes
+
+	option = {
+		name = owb_raiders.26.a
+		remove_country_modifier = raider_pressure_level_2
+		remove_country_modifier = raider_pressure_level_3
+		if = { limit = { has_variable = owb_raider_escalated_to_2_khans } remove_variable = owb_raider_escalated_to_2_khans }
+		if = { limit = { has_variable = owb_raider_escalated_to_3_khans } remove_variable = owb_raider_escalated_to_3_khans }
+	}
+}

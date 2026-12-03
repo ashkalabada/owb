@@ -1,0 +1,14 @@
+﻿# Trigger definitions for the "War with the Raiders of California" disasters (Fallout: OWB).
+# A faction threat is active while its tag exists and the situation has not ended.
+
+is_raider_viper_threat_active_trigger = {
+	exists = c:VPR
+}
+
+is_raider_jackal_threat_active_trigger = {
+	exists = c:JKL
+}
+
+is_raider_khan_threat_active_trigger = {
+	exists = c:GKHN
+}

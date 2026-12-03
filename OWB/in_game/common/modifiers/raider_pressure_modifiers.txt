@@ -1,0 +1,24 @@
+﻿# Escalation modifiers for the raider disasters (War with the Raiders of California).
+# Level 2 (owb_raiders.19) and level 3 (owb_raiders.20) are added on top of the disaster's
+# own level-1 baseline modifier; removed in owb_raiders.24/.25/.26 when the threat ends.
+# NOTE: exact key names to be verified against vanilla common/modifiers - adjust after first load.
+
+raider_pressure_level_2 = {
+	global_max_attrition = 0.10
+	local_unrest = 0.10
+	hostile_food_multiplier = 0.15
+	global_monthly_population_growth = -0.05
+	global_local_monthly_prosperity_change = -0.10
+	global_monthly_control = -0.05
+}
+
+raider_pressure_level_3 = {
+	global_max_attrition = 0.20
+	local_unrest = 0.25
+	hostile_food_multiplier = 0.30
+	global_market_access = -0.15
+	global_local_trade_capacity = -0.15
+	global_monthly_population_growth = -0.10
+	global_local_monthly_prosperity_change = -0.20
+	global_monthly_control = -0.10
+}

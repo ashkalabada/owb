@@ -1,0 +1,109 @@
+﻿# Countermeasure decisions for the "War with the Raiders of California" (Fallout: OWB).
+# DRAFT per design doc sec. 6 - the player will expand the texts/effects later.
+# Escalation levers: passively ignoring the threat raises the pressure counter faster;
+# paying gold / losing prestige buys a temporary reduction.
+
+raider_caravan_escort = {
+	decision_category = other_decisions
+
+	potential = {
+		tag = NCR
+		is_raider_jackal_threat_active_trigger = yes
+	}
+
+	allow = {
+		treasury >= 50
+	}
+
+	ai_will_do = {
+		value = 60
+	}
+
+	remove_option_when_taken = no
+
+	option = {
+		name = raider_caravan_escort.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_gold = -50
+			if = {
+				limit = { has_variable = owb_raider_pressure_jackals }
+				change_variable = { name = owb_raider_pressure_jackals add = -2 }
+			}
+			# Jackals lose steam: contributes to the Khan attack window (situation checks >= 5)
+			situation:raider_war_of_california = {
+				change_variable = { name = owb_raider_jackal_weakness add = 1 }
+			}
+		}
+	}
+}
+
+raider_militia_purge = {
+	decision_category = other_decisions
+
+	potential = {
+		OR = { tag = HUB tag = JNK tag = MOB }
+		OR = {
+			is_raider_viper_threat_active_trigger = yes
+			is_raider_khan_threat_active_trigger = yes
+		}
+	}
+
+	allow = {
+		stability >= 0.3
+	}
+
+	ai_will_do = {
+		value = 40
+	}
+
+	option = {
+		name = raider_militia_purge.a
+		ai_chance = { value = 100 }
+		effect = {
+			add_stability = -0.1
+			if = {
+				limit = { has_variable = owb_raider_pressure_vipers }
+				change_variable = { name = owb_raider_pressure_vipers add = -2 }
+			}
+			if = {
+				limit = { has_variable = owb_raider_pressure_khans }
+				change_variable = { name = owb_raider_pressure_khans add = -2 }
+			}
+		}
+	}
+}
+
+# BoS campaign against the Vipers - opens after Lost Hills is defended, closes 2166.
+bos_viper_campaign = {
+	decision_category = other_decisions
+
+	potential = {
+		tag = WBOS
+		is_raider_viper_threat_active_trigger = yes
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = bos_viper_campaign_allow_tt
+			situation:raider_war_of_california = {
+				has_variable = owb_raider_lost_hills_flagged
+			}
+			current_year <= 2166
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = bos_viper_campaign.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = owb_raider_viper_campaign value = yes }
+			# TODO(verify): declare war on VPR + war-score driven forced peace via owb_raiders.21+
+			trigger_event_non_silently = owb_raiders.21
+		}
+	}
+}

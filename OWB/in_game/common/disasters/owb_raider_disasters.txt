@@ -1,0 +1,226 @@
+﻿# Raider disasters of the "War with the Raiders of California" situation (Fallout: OWB).
+# Three disasters by raider faction; each city runs the disasters of the factions that target it:
+#   NCR  (Shady Sands): jackals
+#   HUB  (The Hub):     vipers + khans
+#   JNK  (Junktown):    jackals + khans
+#   MOB  (Boneyard):    vipers + khans
+# Escalation levels are NOT separate disasters: they are driven by the per-country counter
+# owb_raider_pressure_<faction> (10 -> level 2, 15 -> level 3), checked in on_monthly.
+# The disasters start together with the situation via events (owb_raiders.1 fires them for all four cities).
+# NOTE: if the game reports "Unknown effect start_disaster/end_disaster", we will switch to
+# the disaster GUI/start mechanism after checking effects.log - the rest of the system is independent.
+
+vipers_raiding_disaster = {
+	image = "gfx/interface/illustrations/disaster/english_civil_war.dds"
+
+	monthly_spawn_chance = 0
+
+	fire_only_once = yes
+
+	can_start = {
+		OR = {
+			tag = HUB
+			tag = MOB
+		}
+		is_raider_viper_threat_active_trigger = yes
+	}
+
+	can_end = {
+		is_raider_viper_threat_active_trigger = no
+	}
+
+	# Level 1 baseline (all four cities). Levels 2 and 3 are applied through country
+	# modifiers granted by owb_raiders.19 / .20 once the pressure counter passes 10 / 15.
+	modifier = {
+		pop_join_rebel_threshold = 0.02
+		global_migration_attraction = -0.10
+		global_monthly_population_growth = -0.05
+		global_local_monthly_prosperity_change = -0.10
+		global_monthly_control = -0.05
+	}
+
+	on_start = {
+		set_variable = { name = owb_raider_pressure_vipers value = 0 }
+		trigger_event_non_silently = owb_raiders.17
+	}
+
+	on_monthly = {
+		change_variable = { name = owb_raider_pressure_vipers add = 1 }
+		if = {
+			limit = {
+				var:owb_raider_pressure_vipers >= 10
+				NOT = { has_variable = owb_raider_escalated_to_2_vipers }
+			}
+			set_variable = { name = owb_raider_escalated_to_2_vipers value = yes }
+			trigger_event_non_silently = owb_raiders.19
+		}
+		if = {
+			limit = {
+				var:owb_raider_pressure_vipers >= 15
+				NOT = { has_variable = owb_raider_escalated_to_3_vipers }
+			}
+			set_variable = { name = owb_raider_escalated_to_3_vipers value = yes }
+			trigger_event_non_silently = owb_raiders.20
+		}
+		if = {
+			limit = { var:owb_raider_pressure_vipers >= 15 }
+			custom_tooltip = raider_pressure_level_3_tt
+		}
+		else_if = {
+			limit = { var:owb_raider_pressure_vipers >= 10 }
+			custom_tooltip = raider_pressure_level_2_tt
+		}
+		else = {
+			custom_tooltip = raider_pressure_level_1_tt
+		}
+	}
+
+	on_end = {
+		if = {
+			limit = { has_variable = owb_raider_pressure_vipers }
+			remove_variable = owb_raider_pressure_vipers
+		}
+		trigger_event_non_silently = owb_raiders.24
+	}
+}
+
+jackals_raiding_disaster = {
+	image = "gfx/interface/illustrations/disaster/english_civil_war.dds"
+
+	monthly_spawn_chance = 0
+
+	fire_only_once = yes
+
+	can_start = {
+		OR = {
+			tag = NCR
+			tag = JNK
+		}
+		is_raider_jackal_threat_active_trigger = yes
+	}
+
+	can_end = {
+		is_raider_jackal_threat_active_trigger = no
+	}
+
+	modifier = {
+		# Level 1 baseline
+		pop_join_rebel_threshold = 0.02
+		global_migration_attraction = -0.10
+	}
+
+	on_start = {
+		set_variable = { name = owb_raider_pressure_jackals value = 0 }
+		trigger_event_non_silently = owb_raiders.17
+	}
+
+	on_monthly = {
+		change_variable = { name = owb_raider_pressure_jackals add = 1 }
+		if = {
+			limit = {
+				var:owb_raider_pressure_jackals >= 10
+				NOT = { has_variable = owb_raider_escalated_to_2_jackals }
+			}
+			set_variable = { name = owb_raider_escalated_to_2_jackals value = yes }
+			trigger_event_non_silently = owb_raiders.19
+		}
+		if = {
+			limit = {
+				var:owb_raider_pressure_jackals >= 15
+				NOT = { has_variable = owb_raider_escalated_to_3_jackals }
+			}
+			set_variable = { name = owb_raider_escalated_to_3_jackals value = yes }
+			trigger_event_non_silently = owb_raiders.20
+		}
+		if = {
+			limit = { var:owb_raider_pressure_jackals >= 15 }
+			custom_tooltip = raider_pressure_level_3_tt
+		}
+		else_if = {
+			limit = { var:owb_raider_pressure_jackals >= 10 }
+			custom_tooltip = raider_pressure_level_2_tt
+		}
+		else = {
+			custom_tooltip = raider_pressure_level_1_tt
+		}
+	}
+
+	on_end = {
+		if = {
+			limit = { has_variable = owb_raider_pressure_jackals }
+			remove_variable = owb_raider_pressure_jackals
+		}
+		trigger_event_non_silently = owb_raiders.25
+	}
+}
+
+khans_raiding_disaster = {
+	image = "gfx/interface/illustrations/disaster/english_civil_war.dds"
+
+	monthly_spawn_chance = 0
+
+	fire_only_once = yes
+
+	can_start = {
+		OR = {
+			tag = HUB
+			tag = JNK
+			tag = MOB
+		}
+		is_raider_khan_threat_active_trigger = yes
+	}
+
+	can_end = {
+		is_raider_khan_threat_active_trigger = no
+	}
+
+	modifier = {
+		# Level 1 baseline
+		pop_join_rebel_threshold = 0.02
+		global_migration_attraction = -0.10
+	}
+
+	on_start = {
+		set_variable = { name = owb_raider_pressure_khans value = 0 }
+		trigger_event_non_silently = owb_raiders.17
+	}
+
+	on_monthly = {
+		change_variable = { name = owb_raider_pressure_khans add = 1 }
+		if = {
+			limit = {
+				var:owb_raider_pressure_khans >= 10
+				NOT = { has_variable = owb_raider_escalated_to_2_khans }
+			}
+			set_variable = { name = owb_raider_escalated_to_2_khans value = yes }
+			trigger_event_non_silently = owb_raiders.19
+		}
+		if = {
+			limit = {
+				var:owb_raider_pressure_khans >= 15
+				NOT = { has_variable = owb_raider_escalated_to_3_khans }
+			}
+			set_variable = { name = owb_raider_escalated_to_3_khans value = yes }
+			trigger_event_non_silently = owb_raiders.20
+		}
+		if = {
+			limit = { var:owb_raider_pressure_khans >= 15 }
+			custom_tooltip = raider_pressure_level_3_tt
+		}
+		else_if = {
+			limit = { var:owb_raider_pressure_khans >= 10 }
+			custom_tooltip = raider_pressure_level_2_tt
+		}
+		else = {
+			custom_tooltip = raider_pressure_level_1_tt
+		}
+	}
+
+	on_end = {
+		if = {
+			limit = { has_variable = owb_raider_pressure_khans }
+			remove_variable = owb_raider_pressure_khans
+		}
+		trigger_event_non_silently = owb_raiders.26
+	}
+}

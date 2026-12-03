@@ -552,3 +552,12 @@ l_english:
  wasteland_rock_faith_ADJ: "Wasteland Rock"
  chinese_mentality_faith_ADJ: "Chinese Mentality"
  hubology_faith_ADJ: "Hubological"
+
+# --- Raider War (owb_raiders) ---
+ owb_raiders_1_t: "Raider Activity Surges"
+ raider_war_complete: "The Raider War of California"
+ raider_war_end_tt: "All three original raider factions (Vipers, Jackals, Khans) no longer exist."
+ raider_pressure_level_1_tt: "Raiders probe our defenses. The pressure grows slowly."
+ raider_pressure_level_2_tt: "Raiders grow bolder: attrition, hunger and unrest spread."
+ raider_pressure_level_3_tt: "Open raiding warfare: markets choke, trade withers, the wastes close in."
+ bos_viper_campaign_allow_tt: "Lost Hills has been defended and the year is 2166 or earlier."
